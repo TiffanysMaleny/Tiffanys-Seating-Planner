@@ -1,7 +1,7 @@
 import json, re, cv2, numpy as np, os, sys
 raw=json.load(open('raw.json'))
 OUT=sys.argv[1]; os.makedirs(OUT+'/plans',exist_ok=True)
-S=2.0
+S=3.0
 sections=[(5,15,'No bridal table'),(17,18,'Bridal table – middle'),(20,34,'Bridal table – sash window'),
           (36,42,'Bridal table – fireplace'),(44,55,'Bridal table – back deck'),(59,60,'Custom dining experience')]
 def section(n):
@@ -80,7 +80,7 @@ for pg in raw:
     H,W=img.shape[:2]
     for kind,x0,t,x1,b in erase:
         X0,Y0,X1,Y1=[int(round(v*S)) for v in (x0,t,x1,b)]
-        pad=4
+        pad=6
         ring=np.concatenate([img[max(Y0-pad-3,0):max(Y0-pad,1),X0:X1].reshape(-1,3),img[min(Y1+pad,H-1):min(Y1+pad+3,H),X0:X1].reshape(-1,3),
                              img[Y0:Y1,max(X0-pad-3,0):max(X0-pad,1)].reshape(-1,3),img[Y0:Y1,min(X1+pad,W-1):min(X1+pad+3,W)].reshape(-1,3)])
         col=tuple(int(c) for c in np.median(ring,axis=0)) if len(ring) else (255,255,255)

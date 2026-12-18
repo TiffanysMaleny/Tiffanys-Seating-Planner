@@ -101,7 +101,7 @@ const store = LIVE ? SupaStore : DemoStore;
 if (LIVE) store.init();
 
 /* ---------- app state ---------- */
-const S = { layouts: [], byId: {}, session: null, ev: null, view: 'chart', zoom: 1, showNames: true, filter: 'all', q: '', sel: null, hist: [], newOpen: false, pick: null };
+const S = { layouts: [], byId: {}, session: null, ev: null, view: 'chart', zoom: 1, showNames: true, showMarks: true, filter: 'all', q: '', sel: null, hist: [], newOpen: false, pick: null };
 const emptyData = () => ({ removed: [], added: [], names: {}, guests: [], seats: {} });
 
 /* ---------- layout geometry ---------- */
@@ -296,7 +296,8 @@ function renderPicker(wrap, selected, onPick) {
     list = list.map(l => ({ l, fits: !g || l.maxGuests >= g })).sort((a, b) => (b.fits - a.fits) || (g ? a.l.maxGuests - b.l.maxGuests : a.l.page - b.l.page));
     $('#pfCount', wrap).textContent = `${list.filter(x => x.fits).length} layout${list.length === 1 ? '' : 's'} fit`;
     $('#pickGrid', wrap).innerHTML = list.map(({ l, fits }) => `<button type="button" class="lay ${l.id === selected ? 'on' : ''}" data-l="${l.id}" style="${fits ? '' : 'opacity:.4'}">
-      <img src="plans/${l.id}-thumb.jpg" alt="" loading="lazy"><div><b>Max ${l.maxGuests}${l.plusBridal ? ' + bridal' : ''}</b>${esc(l.section)}<br>${esc(l.style)} · ${l.tables.filter(t => t.type !== 'bridal').length} tables <span class="muted">· PDF p.${l.page}</span></div></button>`).join('');
+      <img src="plans/${l.id}-thumb.jpg" data-alt="${l.id}-thumb.jpg" alt="Floor plan, PDF page ${l.page}" loading="lazy"><div><b>Max ${l.maxGuests}${l.plusBridal ? ' + bridal' : ''}</b>${esc(l.section)}<br>${esc(l.style)} · ${l.tables.filter(t => t.type !== 'bridal').length} tables <span class="muted">· PDF p.${l.page}</span></div></button>`).join('');
+    $$('.lay img', wrap).forEach(im => imgFallback(im, () => { im.replaceWith(Object.assign(document.createElement('div'), { className: 'nothumb', textContent: `Picture missing: plans/${im.dataset.alt}` })); }));
     $$('.lay', wrap).forEach(b => b.onclick = () => { selected = b.dataset.l; onPick(selected); $$('.lay', wrap).forEach(x => x.classList.toggle('on', x === b)); });
   };
   $('#pfG', wrap).oninput = e => { pf.guests = e.target.value; draw(); };
@@ -354,6 +355,7 @@ async function openPlanner(id) {
         <div class="seg2"><button data-v="chart">Chart</button><button data-v="list">List</button></div>
         <div class="seg2"><button id="zOut" aria-label="Zoom out">\u2212</button><button id="zFit">Fit</button><button id="zIn" aria-label="Zoom in">+</button></div>
         <label class="chk" style="margin:0;font-size:13px"><input type="checkbox" id="names" ${S.showNames ? 'checked' : ''}> Names</label>
+        <label class="chk" style="margin:0;font-size:13px"><input type="checkbox" id="marks" ${S.showMarks ? 'checked' : ''}> Room labels</label>
         <button class="btn ghost small" id="undo">Undo</button>
         <button class="btn small" id="print">Print / PDF</button>
         <div class="stats" id="stats"></div>
@@ -417,12 +419,32 @@ function renderChart() {
   const guests = Object.fromEntries(ev.data.guests.map(g => [g.id, g]));
   let s = `${S.sel ? `<div class="tapbar"><span>Tap a seat for <b>${esc(fullName(guests[S.sel] || {}))}</b></span><button id="tapX">Cancel</button></div>` : ''}
     <svg id="plan" viewBox="0 0 720 540" width="${w}" height="${Math.round(w * .75)}" xmlns="http://www.w3.org/2000/svg">
-    <image href="plans/${L.id}.jpg" x="0" y="0" width="720" height="540"/>`;
+    <image id="planImg" href="plans/${L.id}.jpg" data-alt="${L.id}.jpg" x="0" y="0" width="720" height="540" preserveAspectRatio="none"/>
+    <g id="planMissing" class="hidden"><rect x="0" y="0" width="720" height="540" fill="#f6f5f2"/><text x="360" y="262" text-anchor="middle" font-size="12" font-family="Jost,sans-serif" fill="#a33">Floor plan picture not found: plans/${esc(L.id)}.jpg</text><text x="360" y="280" text-anchor="middle" font-size="8.5" font-family="Jost,sans-serif" fill="#666">Check the plans folder was uploaded to the website as a folder named "plans".</text></g>`;
+  if (S.showMarks) s += markersSvg(L);
   for (const t of tablesOf(ev)) s += tableSvg(t, ev, guests);
   s += '</svg>';
   cv.innerHTML = s;
   cv.scrollLeft = sl; cv.scrollTop = st;
+  imgFallback($('#planImg'), () => $('#planMissing').classList.remove('hidden'));
   const x = $('#tapX'); if (x) x.onclick = () => { S.sel = null; renderGuests(); renderChart(); };
+}
+function markersSvg(L) {
+  const st = { zone: ['#111', '#fff', '#111'], door: ['#fff', '#111', '#111'], feature: ['#fff', '#7a5f2c', '#a8884f'] };
+  return '<g pointer-events="none">' + (L.markers || []).map(m => {
+    const fs = m.k === 'zone' ? 8 : m.t === 'DANCE FLOOR' ? 9.5 : 7, w = m.t.length * fs * .66 + 8, h = fs + 5;
+    const x0 = m.a === 'start' ? m.x : m.a === 'end' ? m.x - w : m.x - w / 2, [bg, fg, line] = st[m.k] || st.feature;
+    return `<rect x="${x0}" y="${m.y - h / 2}" width="${w}" height="${h}" rx="2" fill="${bg}" stroke="${line}" stroke-width=".7" opacity=".95"/><text x="${x0 + w / 2}" y="${m.y + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="600" letter-spacing=".3" fill="${fg}" font-family="Jost,sans-serif">${esc(m.t)}</text>`;
+  }).join('') + '</g>';
+}
+function imgFallback(el, fail) {
+  if (!el) return;
+  const isSvg = el.tagName.toLowerCase() === 'image';
+  el.addEventListener('error', () => {
+    const alt = el.dataset.alt;
+    if (alt && !el.dataset.tried) { el.dataset.tried = 1; isSvg ? el.setAttribute('href', alt) : (el.src = alt); }
+    else fail && fail();
+  });
 }
 function fitText(str, max, fs) { const n = Math.max(2, Math.floor(max / (fs * .56))); return str.length > n ? str.slice(0, n - 1) + '\u2026' : str; }
 function tableSvg(t, ev, guests) {
@@ -537,23 +559,27 @@ function removeTable(tid) {
 /* ---------- guest editing & Excel ---------- */
 function guestForm(g) {
   const isNew = !g; g = g || { id: uid('g'), first: '', last: '', diet: '', age: 'Adult', highchair: false, wheelchair: false, role: '', notes: '' };
+  const dietSel = !hasDiet(g) ? '' : (DIETS.find(d => d.toLowerCase() === g.diet.trim().toLowerCase()) || 'other');
   openModal(`<h2>${isNew ? 'Add guest' : 'Edit guest'}</h2><form id="gf" novalidate>
     <div class="row"><div class="field"><label for="gFirst">First name</label><input id="gFirst" type="text" value="${esc(g.first)}" required></div>
       <div class="field"><label for="gLast">Last name</label><input id="gLast" type="text" value="${esc(g.last)}"></div></div>
-    <div class="row"><div class="field"><label for="gDiet">Dietary requirement</label><input id="gDiet" type="text" list="dietList" value="${esc(g.diet)}" placeholder="None"><datalist id="dietList">${DIETS.map(d => `<option value="${d}">`).join('')}</datalist></div>
+    <div class="row"><div class="field"><label for="gDiet">Dietary requirement</label><select id="gDiet"><option value="">None</option>${DIETS.map(d => `<option ${dietSel === d ? 'selected' : ''}>${d}</option>`).join('')}<option value="other" ${dietSel === 'other' ? 'selected' : ''}>Other – please specify</option></select></div>
       <div class="field"><label for="gAge">Age group</label><select id="gAge">${AGES.map(a => `<option ${g.age === a ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+    <div class="field ${dietSel === 'other' ? '' : 'hidden'}" id="gDietOtherF"><label for="gDietOther">Please describe the dietary requirement</label><input id="gDietOther" type="text" maxlength="120" value="${dietSel === 'other' ? esc(g.diet) : ''}" placeholder="e.g. No mushrooms, low FODMAP, allergic to sesame"></div>
     <div class="field"><label for="gRole">Role</label><select id="gRole"><option value="">Guest</option>${ROLES.map(r => `<option ${g.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <label class="chk"><input type="checkbox" id="gHigh" ${g.highchair ? 'checked' : ''}> Needs a highchair (takes one place)</label>
     <label class="chk"><input type="checkbox" id="gWheel" ${g.wheelchair ? 'checked' : ''}> In a wheelchair – no chair needed (takes one place)</label>
     <div class="field" style="margin-top:10px"><label for="gNotes">Notes for the venue</label><input id="gNotes" type="text" value="${esc(g.notes)}"></div>
     <div class="acts">${isNew ? '' : '<button type="button" class="btn danger" id="gDel" style="margin-right:auto">Delete guest</button>'}<button type="button" class="btn ghost" data-close>Cancel</button>
       ${isNew ? '<button type="button" class="btn ghost" id="gMore">Save & add another</button>' : ''}<button class="btn">Save</button></div></form>`);
-  const read = () => ({ ...g, first: $('#gFirst').value.trim(), last: $('#gLast').value.trim(), diet: $('#gDiet').value.trim(), age: $('#gAge').value, role: $('#gRole').value, highchair: $('#gHigh').checked, wheelchair: $('#gWheel').checked, notes: $('#gNotes').value.trim() });
+  const read = () => ({ ...g, first: $('#gFirst').value.trim(), last: $('#gLast').value.trim(), diet: $('#gDiet').value === 'other' ? $('#gDietOther').value.trim() : $('#gDiet').value, age: $('#gAge').value, role: $('#gRole').value, highchair: $('#gHigh').checked, wheelchair: $('#gWheel').checked, notes: $('#gNotes').value.trim() });
   const save = again => {
     const ng = read(); if (!ng.first && !ng.last) return toast('Add a name');
+    if ($('#gDiet').value === 'other' && !ng.diet) return toast('Please describe the dietary requirement');
     change(d => { const i = d.guests.findIndex(x => x.id === ng.id); if (i > -1) d.guests[i] = ng; else d.guests.push(ng); });
     closeModal(); if (again) guestForm(); else toast(isNew ? 'Guest added' : 'Guest saved');
   };
+  $('#gDiet').onchange = e => { const o = e.target.value === 'other'; $('#gDietOtherF').classList.toggle('hidden', !o); if (o) $('#gDietOther').focus(); };
   $('#gf').onsubmit = e => { e.preventDefault(); save(false); };
   if (isNew) $('#gMore').onclick = () => save(true);
   else $('#gDel').onclick = () => { closeModal(); confirmBox(`Delete ${fullName(g)}?`, 'They\u2019ll be removed from the guest list and their seat.', 'Delete', () => change(d => { d.guests = d.guests.filter(x => x.id !== g.id); for (const k in d.seats) if (d.seats[k] === g.id) delete d.seats[k]; })); };
@@ -650,6 +676,7 @@ function bindPlanner() {
   $('#zOut').onclick = () => { S.zoom = Math.max(.6, S.zoom / 1.3); renderChart(); };
   $('#zFit').onclick = () => { S.zoom = 1; renderChart(); };
   $('#names').onchange = e => { S.showNames = e.target.checked; renderChart(); };
+  $('#marks').onchange = e => { S.showMarks = e.target.checked; renderChart(); };
   $('#undo').onclick = undo;
   $('#print').onclick = () => { document.body.classList.add('printboth'); try { window.print(); } catch (e) { toast('Printing isn\u2019t available in this preview'); } setTimeout(() => document.body.classList.remove('printboth'), 500); };
   $('#addT').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addTable(b.dataset.add); };

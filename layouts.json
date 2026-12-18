@@ -67,7 +67,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "No bridal table \u00b7 Round tables \u00b7 Max 60"
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 60",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L06",
@@ -128,7 +221,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "No bridal table \u00b7 Round tables \u00b7 Max 50"
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 50",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L07",
@@ -180,7 +366,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "No bridal table \u00b7 Round tables \u00b7 Max 40"
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 40",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L08",
@@ -232,7 +511,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "No bridal table \u00b7 Round tables \u00b7 Max 40"
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 40",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L09",
@@ -355,7 +727,100 @@
 "notes": [
 "Buffet/grazing option \u2013 max 3 tables on back deck"
 ],
-"name": "No bridal table \u00b7 Round tables \u00b7 Max 120"
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 120",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L10",
@@ -423,7 +888,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "No bridal table \u00b7 Long tables \u00b7 Max 80"
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 80",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L11",
@@ -516,7 +1074,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "No bridal table \u00b7 Long tables \u00b7 Max 140"
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 140",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L12",
@@ -622,7 +1273,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "No bridal table \u00b7 Long tables \u00b7 Max 120"
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 120",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L13",
@@ -678,7 +1422,100 @@
 "Max 15 pax per side for feasting",
 "Lounge suite location (if applicable)"
 ],
-"name": "No bridal table \u00b7 Long tables \u00b7 Max 102"
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 102",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L14",
@@ -719,7 +1556,100 @@
 "notes": [
 "Buffet/Grazing Table Inside (if applicable)"
 ],
-"name": "No bridal table \u00b7 Long tables \u00b7 Max 92"
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 92",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L15",
@@ -747,7 +1677,100 @@
 "notes": [
 "Buffet/Grazing Table Inside (if applicable)"
 ],
-"name": "No bridal table \u00b7 Long tables \u00b7 Max 46"
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 46",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L17",
@@ -853,7 +1876,100 @@
 "notes": [
 "No room for buffet table set up"
 ],
-"name": "Bridal table \u2013 middle \u00b7 Round tables \u00b7 Max 90 + bridal"
+"name": "Bridal table \u2013 middle \u00b7 Round tables \u00b7 Max 90 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L18",
@@ -959,7 +2075,100 @@
 "notes": [
 "No room for buffet table set up"
 ],
-"name": "Bridal table \u2013 middle \u00b7 Round tables \u00b7 Max 90 + bridal"
+"name": "Bridal table \u2013 middle \u00b7 Round tables \u00b7 Max 90 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L20",
@@ -1020,7 +2229,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 40 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 40 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L21",
@@ -1081,7 +2383,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 40 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 40 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L22",
@@ -1169,7 +2564,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L23",
@@ -1240,7 +2728,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 50 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 50 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L24",
@@ -1346,7 +2927,100 @@
 "notes": [
 "No room for buffet table set up"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 90 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 90 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L25",
@@ -1434,7 +3108,100 @@
 "notes": [
 "Buffet/grazing option \u2013 max 3 tables on back deck"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L26",
@@ -1549,7 +3316,100 @@
 "notes": [
 "No table for grazing and buffet"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 100 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 100 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L27",
@@ -1646,7 +3506,100 @@
 "notes": [
 "Buffet/grazing option \u2013 max 3 tables on back deck"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 80 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 80 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L28",
@@ -1743,7 +3696,100 @@
 "notes": [
 "Buffet/grazing option \u2013 max 3 tables on back deck"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L29",
@@ -1853,7 +3899,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round + long tables \u00b7 Max 110 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round + long tables \u00b7 Max 110 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 428.6,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L30",
@@ -1969,7 +4108,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 124 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 124 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 403.7,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L31",
@@ -2073,7 +4305,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Round + long tables \u00b7 Max 94 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Round + long tables \u00b7 Max 94 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L32",
@@ -2151,7 +4476,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 64 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 64 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L33",
@@ -2254,7 +4672,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 96 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 96 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 398.5,
+"y": 35.0,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L34",
@@ -2305,7 +4816,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 32 + bridal"
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 32 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 403.7,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L36",
@@ -2356,7 +4960,100 @@
 "notes": [
 "Buffet/Grazing Table On Back Deck (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 36 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 36 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 403.7,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L37",
@@ -2427,7 +5124,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Round tables \u00b7 Max 50 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Round tables \u00b7 Max 50 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L38",
@@ -2489,7 +5279,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Round tables \u00b7 Max 40 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Round tables \u00b7 Max 40 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L39",
@@ -2554,7 +5437,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 78 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 78 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L40",
@@ -2606,7 +5582,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 52 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 52 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L41",
@@ -2647,7 +5716,100 @@
 "Extra charge for tables and linen with this layout",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Double-width long table \u00b7 Max 24 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Double-width long table \u00b7 Max 24 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L42",
@@ -2699,7 +5861,100 @@
 "Buffet/Grazing Table On Back Deck (if applicable)",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 58 + bridal"
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 58 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L44",
@@ -2751,7 +6006,100 @@
 "notes": [
 "CANNOT HAVE BUFFET/GRAZING BOARD TABLE"
 ],
-"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 30 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 30 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 416.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L45",
@@ -2810,7 +6158,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 40 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 40 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 416.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L46",
@@ -2914,7 +6355,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 90 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 90 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L47",
@@ -3029,7 +6563,100 @@
 "notes": [
 "CANNOT HAVE BUFFET/GRAZING BOARD TABLE"
 ],
-"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 100 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 100 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L48",
@@ -3145,7 +6772,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Round + long tables \u00b7 Max 90 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round + long tables \u00b7 Max 90 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L49",
@@ -3247,7 +6967,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Round + long tables \u00b7 Max 110 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round + long tables \u00b7 Max 110 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 419.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L50",
@@ -3361,7 +7174,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 110 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 110 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 416.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L51",
@@ -3475,7 +7381,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 100 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 100 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 416.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L52",
@@ -3550,7 +7549,100 @@
 }
 ],
 "notes": [],
-"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 40 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 40 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 416.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L53",
@@ -3614,7 +7706,100 @@
 "notes": [
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 40 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 40 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 416.1,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L54",
@@ -3644,7 +7829,107 @@
 "Extra charge for tables and linen with this layout",
 "Lounge suite location (if applicable)"
 ],
-"name": "Bridal table \u2013 back deck \u00b7 Double-width long table \u00b7 Max 46"
+"name": "Bridal table \u2013 back deck \u00b7 Double-width long table \u00b7 Max 46",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "UNDER FAIRY LIGHTS",
+"x": 590,
+"y": 522,
+"k": "zone",
+"a": "middle"
+}
+]
 },
 {
 "id": "L55",
@@ -3723,7 +8008,100 @@
 "notes": [
 "More space in reception hall for this layout"
 ],
-"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 50 + bridal"
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 50 + bridal",
+"markers": [
+{
+"t": "DANCE FLOOR",
+"x": 102.5,
+"y": 192.9,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "CAKE TABLE",
+"x": 172,
+"y": 48,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "ENTRANCE",
+"x": 69.4,
+"y": 19.4,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "SASH WINDOWS",
+"x": 430.8,
+"y": 32.4,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "TOILETS",
+"x": 52,
+"y": 312,
+"k": "door",
+"a": "start"
+},
+{
+"t": "KITCHEN",
+"x": 52,
+"y": 152,
+"k": "door",
+"a": "start"
+},
+{
+"t": "FIREPLACE",
+"x": 688.5,
+"y": 144.1,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "MAIN ROOM",
+"x": 714,
+"y": 259,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "BACK DECK",
+"x": 714,
+"y": 287,
+"k": "zone",
+"a": "end"
+},
+{
+"t": "DOORS",
+"x": 211.7,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 339.2,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 467.1,
+"y": 273,
+"k": "door",
+"a": "middle"
+},
+{
+"t": "DOORS",
+"x": 595.0,
+"y": 273,
+"k": "door",
+"a": "middle"
+}
+]
 },
 {
 "id": "L59",
@@ -3762,7 +8140,44 @@
 }
 ],
 "notes": [],
-"name": "Custom dining experience \u00b7 Long tables \u00b7 Max 33"
+"name": "Custom dining experience \u00b7 Long tables \u00b7 Max 33",
+"markers": [
+{
+"t": "FIREPLACE",
+"x": 642.6,
+"y": 94.9,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "GAZEBO",
+"x": 403,
+"y": 104,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "BAR & BATHROOMS",
+"x": 355,
+"y": 50,
+"k": "door",
+"a": "end"
+},
+{
+"t": "GAZEBO AREA",
+"x": 382,
+"y": 175,
+"k": "door",
+"a": "start"
+},
+{
+"t": "GARDEN PARTY AREA \u2192",
+"x": 714,
+"y": 128,
+"k": "door",
+"a": "end"
+}
+]
 },
 {
 "id": "L60",
@@ -3788,6 +8203,43 @@
 }
 ],
 "notes": [],
-"name": "Custom dining experience \u00b7 Long tables \u00b7 Max 30"
+"name": "Custom dining experience \u00b7 Long tables \u00b7 Max 30",
+"markers": [
+{
+"t": "FIREPLACE",
+"x": 642.6,
+"y": 94.9,
+"k": "feature",
+"a": "end"
+},
+{
+"t": "GAZEBO",
+"x": 403,
+"y": 104,
+"k": "feature",
+"a": "middle"
+},
+{
+"t": "BAR & BATHROOMS",
+"x": 355,
+"y": 50,
+"k": "door",
+"a": "end"
+},
+{
+"t": "GAZEBO AREA",
+"x": 382,
+"y": 175,
+"k": "door",
+"a": "start"
+},
+{
+"t": "GARDEN PARTY AREA \u2192",
+"x": 714,
+"y": 128,
+"k": "door",
+"a": "end"
+}
+]
 }
 ]
