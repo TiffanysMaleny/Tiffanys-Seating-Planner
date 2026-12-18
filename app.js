@@ -102,7 +102,7 @@ if (LIVE) store.init();
 
 /* ---------- app state ---------- */
 const S = { layouts: [], byId: {}, session: null, ev: null, view: 'chart', zoom: 1, showNames: true, showMarks: true, filter: 'all', q: '', sel: null, hist: [], newOpen: false, pick: null };
-const emptyData = () => ({ removed: [], added: [], names: {}, guests: [], seats: {} });
+const emptyData = () => ({ removed: [], added: [], names: {}, guests: [], seats: {}, seatCount: {} });
 
 /* ---------- layout geometry ---------- */
 function prepLayout(L) {
@@ -122,8 +122,34 @@ function tablesOf(ev) {
   const L = S.byId[ev.layoutId]; const d = ev.data;
   const base = L.tables.filter(t => !d.removed.includes(t.id)).map(t => ({ ...t }));
   const all = base.concat(d.added.map(t => ({ ...t, added: true })));
-  all.forEach(t => t.name = d.names[t.id] || t.defName || 'Table');
+  all.forEach(t => {
+    t.name = d.names[t.id] || t.defName || 'Table';
+    t.baseSeats = t.seats;
+    const n = (d.seatCount || {})[t.id];
+    if (n && n < t.seats) {
+      if (t.type === 'long') t.sides = reduceSides(t.sides, n);
+      t.seats = n;
+    }
+  });
   return all;
+}
+function reduceSides(sides, n) {
+  const o = { ...sides }; let tot = Object.values(o).reduce((a, b) => a + b, 0);
+  while (tot > n) { const k = Object.keys(o).reduce((a, b) => (o[b] >= o[a] ? b : a)); o[k]--; tot--; }
+  return o;
+}
+function setSeatCount(tid, n) {
+  change(d => {
+    d.seatCount = d.seatCount || {};
+    const oldT = tablesOf(S.ev).find(t => t.id === tid), old = seatsFor(oldT);
+    const occ = old.map(p => [p, d.seats[`${tid}:${p.i}`]]).filter(x => x[1]);
+    if (n >= oldT.baseSeats) delete d.seatCount[tid]; else d.seatCount[tid] = n;
+    const neu = seatsFor(tablesOf(S.ev).find(t => t.id === tid)), taken = {};
+    clearTableSeats(d, tid);
+    const left = [];
+    for (const [p, g] of occ) { const q = neu.find(q => q.side === p.side && q.k === p.k && !taken[q.i]); if (q) { taken[q.i] = 1; d.seats[`${tid}:${q.i}`] = g; } else left.push([p, g]); }
+    for (const [p, g] of left) { const q = neu.find(q => q.side === p.side && !taken[q.i]) || neu.find(q => !taken[q.i]); taken[q.i] = 1; d.seats[`${tid}:${q.i}`] = g; }
+  });
 }
 const SR = 6.3;
 function seatsFor(t) {
@@ -133,7 +159,7 @@ function seatsFor(t) {
     for (let i = 0; i < n; i++) {
       const a = -Math.PI / 2 + 2 * Math.PI * i / n, c = Math.cos(a), s = Math.sin(a);
       const lr = r - 6;
-      out.push({ i, x: cx + (r + SR + 1.2) * c, y: cy + (r + SR + 1.2) * s, lx: cx + lr * c, ly: cy + lr * s,
+      out.push({ i, side: 'round', k: i, x: cx + (r + SR + 1.2) * c, y: cy + (r + SR + 1.2) * s, lx: cx + lr * c, ly: cy + lr * s,
         anchor: c > .3 ? 'end' : c < -.3 ? 'start' : 'middle', vpos: s < -.55 ? 'top' : s > .55 ? 'bottom' : 'mid', fs: 4.3, maxW: 26 });
     }
     return out;
@@ -146,14 +172,14 @@ function seatsFor(t) {
       const step = t.w / n;
       for (let k = 0; k < n; k++) {
         const x = t.x + step * (k + .5);
-        out.push({ i: i++, x, y: side === 'top' ? t.y - SR + 1.5 : t.y + t.h + SR - 1.5, lx: x, ly: side === 'top' ? t.y + 2.5 : t.y + t.h - 2.5,
+        out.push({ i: i++, side, k, x, y: side === 'top' ? t.y - SR + 1.5 : t.y + t.h + SR - 1.5, lx: x, ly: side === 'top' ? t.y + 2.5 : t.y + t.h - 2.5,
           anchor: 'middle', vpos: side === 'top' ? 'top' : 'bottom', fs: Math.min(4.3, step / 5.2), maxW: step - 2 });
       }
     } else {
       const step = t.h / n;
       for (let k = 0; k < n; k++) {
         const y = t.y + step * (k + .5);
-        out.push({ i: i++, x: side === 'left' ? t.x - SR + 1.5 : t.x + t.w + SR - 1.5, y, lx: side === 'left' ? t.x + 3 : t.x + t.w - 3, ly: y,
+        out.push({ i: i++, side, k, x: side === 'left' ? t.x - SR + 1.5 : t.x + t.w + SR - 1.5, y, lx: side === 'left' ? t.x + 3 : t.x + t.w - 3, ly: y,
           anchor: side === 'left' ? 'start' : 'end', vpos: 'mid', fs: Math.min(4.3, step / 4.4), maxW: t.w / 2 - 4 });
       }
     }
@@ -191,7 +217,7 @@ function viewLogin(tab = 'couple', sent = false) {
   setTop('Seating planner', 'Plan who sits where at your reception');
   const demo = store.mode === 'demo';
   $('#view').innerHTML = `<div class="login">
-    <div class="art">${loginArt()}<h1>Your reception, table by table.</h1><p>Your floor plan is already set up from your planning meeting. Add your guests, then place each one at their table.</p></div>
+    <div class="art"><img src="login-photo.jpg" alt="Guests at a long table under fairy lights at Tiffany's Maleny"><h1>Your reception, table by table.</h1><p>Your floor plan is already set up from your planning meeting. Add your guests, then place each one at their table.</p></div>
     <form id="loginForm" novalidate>
       <h2>Sign in</h2><p class="muted">Use the email you gave us at your planning meeting.</p>
       <div class="tabs"><button type="button" data-tab="couple" class="${tab === 'couple' ? 'on' : ''}">Couples</button><button type="button" data-tab="staff" class="${tab === 'staff' ? 'on' : ''}">Tiffany's staff</button></div>
@@ -215,16 +241,6 @@ function viewLogin(tab = 'couple', sent = false) {
       await store.sendLink(email); viewLogin(tab, true);
     } catch (err) { toast(err.message || 'Sign-in failed', 4500); }
   };
-}
-function loginArt() {
-  // decorative floor plan of round tables in white line
-  let s = '<svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".22">';
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
-    const x = 90 + c * 140 + (r % 2) * 70, y = 70 + r * 120;
-    s += `<circle cx="${x}" cy="${y}" r="34"/>`;
-    for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283; s += `<circle cx="${(x + 44 * Math.cos(a)).toFixed(1)}" cy="${(y + 44 * Math.sin(a)).toFixed(1)}" r="6"/>`; }
-  }
-  return s + '</g></svg>';
 }
 
 /* ---------- staff dashboard ---------- */
@@ -366,7 +382,7 @@ async function openPlanner(id) {
         <span><i style="background:#111"></i>Seated guest</span><span><i style="border:1px solid #999"></i>Empty seat</span>
         <span><i style="background:#fff;box-shadow:0 0 0 2px var(--gold)"></i>Family role / VIP</span><span><i style="background:var(--green)"></i>Dietary</span>
         <span><b style="color:#8a4a1a">HC</b> Highchair</span><span><b style="color:#8a4a1a">\u267F</b> Wheelchair (no chair)</span>
-        <span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table to rename or remove it</span></div>
+        <span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table or an empty seat to change places, rename or remove the table</span></div>
       <div class="notes" id="lnotes">${L.notes.length ? '<b>Floor plan notes:</b> ' + L.notes.map(esc).join(' \u00b7 ') : ''}</div>
     </div></div>`;
   bindPlanner();
@@ -653,8 +669,12 @@ function tablePop(tid, x, y) {
   const ev = S.ev, t = tablesOf(ev).find(t => t.id === tid); if (!t) return;
   const n = Object.keys(ev.data.seats).filter(k => k.startsWith(tid + ':')).length;
   openPop(`<h4>${esc(t.name)}</h4><div class="muted" style="font-size:13px">${n}/${t.seats} seated${t.added ? ' \u00b7 added table – drag to move' : ''}${t.note ? '<br>' + esc(t.note) : ''}</div>
-    <div class="field" style="margin-top:10px"><label for="pName">Table name</label><input id="pName" type="text" value="${esc(t.name)}"></div>
+    <div class="field" style="margin-top:10px"><label>Places at this table</label><div style="display:flex;align-items:center;gap:10px"><button class="btn ghost small" id="pMinus" aria-label="One less place" ${t.seats <= Math.max(1, n) ? 'disabled' : ''}>−</button><b style="font-size:18px;min-width:24px;text-align:center">${t.seats}</b><button class="btn ghost small" id="pPlus" aria-label="One more place" ${t.seats >= t.baseSeats ? 'disabled' : ''}>+</button><span class="muted" style="font-size:12px">of ${t.baseSeats}</span></div>${n >= t.seats && t.seats > 1 ? '<div class="muted" style="font-size:12px;margin-top:4px">Unseat someone first to remove a place.</div>' : ''}</div>
+    <div class="field"><label for="pName">Table name</label><input id="pName" type="text" value="${esc(t.name)}"></div>
     <div class="acts"><button class="btn small" id="pSave">Rename</button>${n ? '<button class="btn ghost small" id="pClr">Clear seats</button>' : ''}${t.type === 'bridal' ? '' : '<button class="btn danger small" id="pRem">Remove table</button>'}</div>`, x, y);
+  const step = v => { closePop(); setSeatCount(tid, t.seats + v); tablePop(tid, x, y); };
+  $('#pMinus').onclick = () => step(-1);
+  $('#pPlus').onclick = () => step(1);
   $('#pSave').onclick = () => { const v = $('#pName').value.trim(); closePop(); if (v && v !== t.name) change(d => { d.names[tid] = v; }); };
   if (n) $('#pClr').onclick = () => { closePop(); change(d => clearTableSeats(d, tid)); };
   const rb = $('#pRem'); if (rb) rb.onclick = () => { closePop(); removeTable(tid); };
@@ -728,7 +748,7 @@ function bindPlanner() {
     if (d.kind === 'table' && d.moved && d.added) { change(x => { const a = x.added.find(a => a.id === d.tid); a.x = Math.round(d.nx); a.y = Math.round(d.ny); }); return; }
     if (d.moved || d.row) return;
     if (d.kind === 'guest') { if (S.sel && S.sel !== d.gid) { const g = S.sel; S.sel = null; assign(g, d.from); } else guestPop(d.gid, e.clientX, e.clientY); }
-    else if (d.kind === 'seat') { if (S.sel) { const g = S.sel; S.sel = null; assign(g, d.key); } else toast('Drag a guest here, or tap a guest in the list and then this seat'); }
+    else if (d.kind === 'seat') { if (S.sel) { const g = S.sel; S.sel = null; assign(g, d.key); } else tablePop(d.key.split(':')[0], e.clientX, e.clientY); }
     else if (d.kind === 'table') tablePop(d.tid, e.clientX, e.clientY);
   };
 }
