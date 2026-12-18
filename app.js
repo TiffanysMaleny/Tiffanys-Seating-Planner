@@ -5,7 +5,7 @@
 */
 {
 const CFG = window.TM_CONFIG || {};
-const APP_VERSION = '1.4 (18 Dec 2026)';
+const APP_VERSION = '1.5 (19 Dec 2026)';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,14 +16,28 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 function fmtDate(d) { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); }
 
 /* ---------- guest attributes ---------- */
-const ROLES = ['VIP', 'Mother of the Bride', 'Father of the Bride', 'Mother of the Groom', 'Father of the Groom', 'Best Man', 'Maid of Honour', 'Couple'];
-const ROLE_CODE = { 'VIP': 'VIP', 'Mother of the Bride': 'MOB', 'Father of the Bride': 'FOB', 'Mother of the Groom': 'MOG', 'Father of the Groom': 'FOG', 'Best Man': 'BEST MAN', 'Maid of Honour': 'MOH', 'Couple': 'COUPLE' };
+const ROLES = ['MC', 'VIP', 'Mother of the Bride', 'Father of the Bride', 'Mother of the Groom', 'Father of the Groom', 'Best Man', 'Maid of Honour', 'Couple'];
+const ROLE_CODE = { 'MC': 'MC', 'VIP': 'VIP', 'Mother of the Bride': 'MOB', 'Father of the Bride': 'FOB', 'Mother of the Groom': 'MOG', 'Father of the Groom': 'FOG', 'Best Man': 'BEST MAN', 'Maid of Honour': 'MOH', 'Couple': 'COUPLE' };
 const AGES = ['Adult', 'Adolescent', 'Child', 'Infant'];
 const AGE_CODE = { Adult: '', Adolescent: 'ADOL', Child: 'CHILD', Infant: 'INFANT' };
 const DIETS = ['Vegetarian', 'Vegan', 'Gluten free', 'Coeliac', 'Dairy free', 'Nut allergy', 'Seafood allergy', 'Halal', 'Kosher', 'Pescatarian'];
 const DIET_CODE = { vegetarian: 'VEG', vegan: 'VEGAN', 'gluten free': 'GF', coeliac: 'COELIAC', 'dairy free': 'DF', 'nut allergy': 'NUT', 'seafood allergy': 'SEAFOOD', halal: 'HALAL', kosher: 'KOSHER', pescatarian: 'PESC' };
 const hasDiet = g => g.diet && !/^(none|nil|n\/a|no|-)$/i.test(g.diet.trim());
 const dietCode = g => hasDiet(g) ? (DIET_CODE[g.diet.trim().toLowerCase()] || g.diet.trim().toUpperCase().slice(0, 9)) : '';
+const DIET_COLORS = { 'gluten free': '#f7d84a', 'dairy free': '#5b9bd5', vegetarian: '#8bc34a', vegan: '#2e7d32', coeliac: '#ff9f43', 'nut allergy': '#a569bd', 'seafood allergy': '#26a69a', halal: '#f06292', kosher: '#8d6e63', pescatarian: '#90a4ae' };
+const EXTRA_COLORS = ['#ef5350', '#ffcc80', '#80deea', '#f8bbd0', '#c5e1a5', '#b39ddb', '#ffab91', '#bcaaa4', '#81d4fa', '#e6ee9c', '#ce93d8', '#ffe082', '#4db6ac', '#ff8a65', '#9fa8da'];
+let customDiets = [];
+const dietKey = g => g.diet.trim().toLowerCase();
+function refreshDiets(guests) { customDiets = [...new Set(guests.filter(hasDiet).map(dietKey).filter(k => !DIET_COLORS[k]))].sort(); }
+function dietColor(g) { if (!hasDiet(g)) return null; const k = dietKey(g); return DIET_COLORS[k] || EXTRA_COLORS[Math.max(0, customDiets.indexOf(k)) % EXTRA_COLORS.length]; }
+function inkOn(hex) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.55 ? '#fff' : '#111'; }
+function dietList(guests) {
+  const m = new Map();
+  for (const g of guests.filter(hasDiet)) { const k = dietKey(g); if (!m.has(k)) m.set(k, { label: g.diet.trim(), color: dietColor(g), n: 0 }); m.get(k).n++; }
+  const order = Object.keys(DIET_COLORS);
+  return [...m.entries()].sort((a, b) => { const ia = order.indexOf(a[0]), ib = order.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a[0].localeCompare(b[0]); }).map(e => e[1]);
+}
+const shortName = g => `${g.first || ''}${g.last ? ' ' + g.last.trim()[0].toUpperCase() + '.' : ''}`.trim();
 const fullName = g => `${g.first} ${g.last}`.trim();
 const initials = g => ((g.first || ' ')[0] + (g.last || ' ')[0]).toUpperCase().trim();
 function guestTags(g) {
@@ -35,7 +49,7 @@ function guestTags(g) {
   if (g.wheelchair) t.push(['h', 'Wheelchair – no chair']);
   return t;
 }
-const tagsHtml = g => `<div class="tags">${guestTags(g).map(([k, v]) => `<span class="tag ${k}">${esc(v)}</span>`).join('')}</div>`;
+const tagsHtml = g => `<div class="tags">${guestTags(g).map(([k, v]) => { const c = k === 'd' && dietColor(g); return `<span class="tag ${k}" ${c ? `style="background:${c};color:${inkOn(c)}"` : ''}>${esc(v)}</span>`; }).join('')}</div>`;
 
 /* ---------- storage ---------- */
 const LS_KEY = 'tm-seating-demo-v1';
@@ -152,16 +166,29 @@ function setSeatCount(tid, n) {
     for (const [p, g] of left) { const q = neu.find(q => q.side === p.side && !taken[q.i]) || neu.find(q => !taken[q.i]); taken[q.i] = 1; d.seats[`${tid}:${q.i}`] = g; }
   });
 }
-const SR = 6.3;
-function seatsFor(t) {
+const SR = 12;
+function freeSpace(t, side, others) {
+  let d = 30;
+  for (const o of others || []) {
+    if (o.id === t.id) continue;
+    const ox = Math.min(t.x + t.w, o.x + o.w) - Math.max(t.x, o.x), oy = Math.min(t.y + t.h, o.y + o.h) - Math.max(t.y, o.y);
+    if ((side === 'top' || side === 'bottom') && ox > 5) { const g = side === 'top' ? t.y - (o.y + o.h) : o.y - (t.y + t.h); if (g >= -1) d = Math.min(d, g); }
+    if ((side === 'left' || side === 'right') && oy > 5) { const g = side === 'left' ? t.x - (o.x + o.w) : o.x - (t.x + t.w); if (g >= -1) d = Math.min(d, g); }
+  }
+  return Math.max(d, 8);
+}
+function seatsFor(t, others) {
   const out = [];
   if (t.type === 'round') {
-    const cx = t.x + t.w / 2, cy = t.y + t.h / 2, r = t.w / 2, n = t.seats;
+    const cx = t.x + t.w / 2, cy = t.y + t.h / 2, R0 = t.w / 2, n = t.seats;
+    const r0 = Math.min(SR, Math.PI * (R0 + 6) / n * .92), rounds = (others || []).filter(o => o.id !== t.id && o.type === 'round');
     for (let i = 0; i < n; i++) {
-      const a = -Math.PI / 2 + 2 * Math.PI * i / n, c = Math.cos(a), s = Math.sin(a);
-      const lr = r - 6;
-      out.push({ i, side: 'round', k: i, x: cx + (r + SR + 1.2) * c, y: cy + (r + SR + 1.2) * s, lx: cx + lr * c, ly: cy + lr * s,
-        anchor: c > .3 ? 'end' : c < -.3 ? 'start' : 'middle', vpos: s < -.55 ? 'top' : s > .55 ? 'bottom' : 'mid', fs: 4.3, maxW: 26 });
+      const a = -Math.PI / 2 + 2 * Math.PI * i / n, c = Math.cos(a), sn = Math.sin(a);
+      let r = r0;
+      const px = cx + (R0 + r0 * .45) * c, py = cy + (R0 + r0 * .45) * sn;
+      for (const o of rounds) { const dd = Math.hypot(o.x + o.w / 2 - px, o.y + o.h / 2 - py); r = Math.min(r, (dd - o.w / 2) / 2.3); }
+      r = Math.max(7, r); const R = R0 + r * .45;
+      out.push({ i, side: 'round', k: i, r, x: cx + R * c, y: cy + R * sn });
     }
     return out;
   }
@@ -169,20 +196,15 @@ function seatsFor(t) {
   let i = 0;
   for (const side of ['top', 'bottom', 'left', 'right']) {
     const n = sides[side]; if (!n) continue;
-    if (side === 'top' || side === 'bottom') {
-      const step = t.w / n;
-      for (let k = 0; k < n; k++) {
-        const x = t.x + step * (k + .5);
-        out.push({ i: i++, side, k, x, y: side === 'top' ? t.y - SR + 1.5 : t.y + t.h + SR - 1.5, lx: x, ly: side === 'top' ? t.y + 2.5 : t.y + t.h - 2.5,
-          anchor: 'middle', vpos: side === 'top' ? 'top' : 'bottom', fs: Math.min(4.3, step / 5.2), maxW: step - 2 });
-      }
-    } else {
-      const step = t.h / n;
-      for (let k = 0; k < n; k++) {
-        const y = t.y + step * (k + .5);
-        out.push({ i: i++, side, k, x: side === 'left' ? t.x - SR + 1.5 : t.x + t.w + SR - 1.5, y, lx: side === 'left' ? t.x + 3 : t.x + t.w - 3, ly: y,
-          anchor: side === 'left' ? 'start' : 'end', vpos: 'mid', fs: Math.min(4.3, step / 4.4), maxW: t.w / 2 - 4 });
-      }
+    const horiz = side === 'top' || side === 'bottom', step = (horiz ? t.w : t.h) / n;
+    const d = t.type === 'bridal' ? 24 : freeSpace(t, side, others);
+    const r = Math.max(5, Math.min(SR, step * .48, d / 2.1));
+    const o = Math.max(-r * .3, Math.min(r * .8, d / 2 - r));
+    for (let k = 0; k < n; k++) {
+      const along = (horiz ? t.x : t.y) + step * (k + .5);
+      const x = horiz ? along : side === 'left' ? t.x - o : t.x + t.w + o;
+      const y = horiz ? (side === 'top' ? t.y - o : t.y + t.h + o) : along;
+      out.push({ i: i++, side, k, r, x, y });
     }
   }
   return out;
@@ -379,11 +401,7 @@ async function openPlanner(id) {
       </div>
       <div class="canvas" id="canvas"></div>
       <div class="listv hidden" id="listv"></div>
-      <div class="legend noprint">
-        <span><i style="background:#111"></i>Seated guest</span><span><i style="border:1px solid #999"></i>Empty seat</span>
-        <span><i style="background:#fff;box-shadow:0 0 0 2px var(--gold)"></i>Family role / VIP</span><span><i style="background:var(--green)"></i>Dietary</span>
-        <span><b style="color:#8a4a1a">HC</b> Highchair</span><span><b style="color:#8a4a1a">\u267F</b> Wheelchair (no chair)</span>
-        <span>Version ${APP_VERSION}</span><span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table or an empty seat to change places, rename or remove the table</span></div>
+      <div class="legend noprint"><span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table or an empty seat to change places, rename or remove the table</span><span style="margin-left:auto">Version ${APP_VERSION}</span></div>
       <div class="notes" id="lnotes">${L.notes.length ? '<b>Floor plan notes:</b> ' + L.notes.map(esc).join(' \u00b7 ') : ''}</div>
     </div></div>`;
   bindPlanner();
@@ -432,19 +450,62 @@ function renderStats() {
 function renderChart() {
   const ev = S.ev, L = S.byId[ev.layoutId], cv = $('#canvas');
   const sl = cv.scrollLeft, st = cv.scrollTop;
-  const fitW = Math.max(320, Math.min((cv.clientWidth || 900) - 32, ((cv.clientHeight || 700) - 32) * 4 / 3)), w = Math.round(fitW * S.zoom);
-  const guests = Object.fromEntries(ev.data.guests.map(g => [g.id, g]));
+  const all = ev.data.guests;
+  refreshDiets(all);
+  const guests = Object.fromEntries(all.map(g => [g.id, g]));
+  const key = keySvg(all), HEAD = 46, VBH = HEAD + 540 + key.h;
+  const fitW = Math.max(320, Math.min((cv.clientWidth || 900) - 32, ((cv.clientHeight || 700) - 32) * 720 / VBH)), w = Math.round(fitW * S.zoom);
+  const ts = tablesOf(ev);
   let s = `${S.sel ? `<div class="tapbar"><span>Tap a seat for <b>${esc(fullName(guests[S.sel] || {}))}</b></span><button id="tapX">Cancel</button></div>` : ''}
-    <svg id="plan" viewBox="0 0 720 540" width="${w}" height="${Math.round(w * .75)}" xmlns="http://www.w3.org/2000/svg">
+    <svg id="plan" viewBox="0 0 720 ${VBH}" width="${w}" height="${Math.round(w * VBH / 720)}" xmlns="http://www.w3.org/2000/svg" font-family="Jost,sans-serif">
+    <rect width="720" height="${VBH}" fill="#fff"/>${headSvg(ev, all)}
+    <g id="planG" transform="translate(0 ${HEAD})">
     <image id="planImg" href="plans/${L.id}.jpg" data-alt="${L.id}.jpg" x="0" y="0" width="720" height="540" preserveAspectRatio="none"/>
-    <g id="planMissing" class="hidden"><rect x="0" y="0" width="720" height="540" fill="#f6f5f2"/><text x="360" y="262" text-anchor="middle" font-size="12" font-family="Jost,sans-serif" fill="#a33">Floor plan picture not found: plans/${esc(L.id)}.jpg</text><text x="360" y="280" text-anchor="middle" font-size="8.5" font-family="Jost,sans-serif" fill="#666">Check the plans folder was uploaded to the website as a folder named "plans".</text></g>`;
+    <g id="planMissing" class="hidden"><rect x="0" y="0" width="720" height="540" fill="#f6f5f2"/><text x="360" y="262" text-anchor="middle" font-size="12" fill="#a33">Floor plan picture not found: plans/${esc(L.id)}.jpg</text><text x="360" y="280" text-anchor="middle" font-size="8.5" fill="#666">Check the plans folder was uploaded to the website as a folder named "plans".</text></g>`;
   if (S.showMarks) s += markersSvg(L);
-  for (const t of tablesOf(ev)) s += tableSvg(t, ev, guests);
-  s += '</svg>';
+  for (const t of ts) s += tableSvg(t, ev, guests, ts);
+  s += `</g><g transform="translate(0 ${HEAD + 540})">${key.svg}</g></svg>`;
   cv.innerHTML = s;
   cv.scrollLeft = sl; cv.scrollTop = st;
   imgFallback($('#planImg'), () => $('#planMissing').classList.remove('hidden'));
   const x = $('#tapX'); if (x) x.onclick = () => { S.sel = null; renderGuests(); renderChart(); };
+}
+function headSvg(ev, all) {
+  const c = a => all.filter(g => (g.age || 'Adult') === a).length, nd = all.filter(hasDiet).length;
+  const parts = [[c('Adult'), 'adult'], [c('Adolescent'), 'adolescent'], [c('Child'), 'child', 'children'], [c('Infant'), 'infant']].filter(p => p[0]).map(([n, a, pl]) => `${n} ${n === 1 ? a : pl || a + 's'}`);
+  const L = S.byId[ev.layoutId];
+  return `<image href="logo.png" x="8" y="6" width="100" height="34.3"/><line x1="116" y1="8" x2="116" y2="38" stroke="#ccc" stroke-width=".7"/>
+    <text x="124" y="20" font-family="'Cormorant Garamond',Georgia,serif" font-size="17" font-weight="600" fill="#111">${esc(ev.coupleNames)}</text>
+    <text x="124" y="35" font-size="8.5" fill="#444">${esc(fmtDate(ev.date))}${ev.date ? '  \u00b7  ' : ''}${esc(L.section)} \u00b7 ${esc(L.style)} \u00b7 max ${L.maxGuests}${L.plusBridal ? ' + bridal' : ''}</text>
+    <text x="710" y="19" text-anchor="end" font-size="9.5" font-weight="600" fill="#111">${esc(parts.join('  \u00b7  ') || 'No guests yet')}</text>
+    <text x="710" y="34" text-anchor="end" font-size="8.5" fill="#444">${all.length} guests \u00b7 ${Object.keys(ev.data.seats).length} seated \u00b7 ${nd} special dietary requirement${nd === 1 ? '' : 's'}</text>`;
+}
+function badge(x, y, r, fill, txt, ink = '#fff') {
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width=".6"/><text x="${x}" y="${y + r * .38}" text-anchor="middle" font-size="${r * (txt.length > 1 ? .95 : 1.15)}" font-weight="700" fill="${ink}">${txt}</text>`;
+}
+const AGE_BADGE = { Adolescent: ['#00acc1', 'A'], Child: ['#7e57c2', 'C'], Infant: ['#ec407a', 'I'] };
+function keySvg(all) {
+  const items = [];
+  for (const d of dietList(all)) items.push({ w: 0, label: `${d.label} (${d.n})`, icon: (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="${d.color}" stroke="#333" stroke-width=".6"/>` });
+  const mcs = all.filter(g => g.role === 'MC').map(shortName);
+  const marks = [
+    { label: mcs.length ? `MC: ${mcs.join(', ')}` : 'MC', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" stroke="#d32f2f" stroke-width="2"/>` },
+    { label: 'Family role / VIP', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" stroke="#b8860b" stroke-width="1.8"/>` },
+    ...Object.entries(AGE_BADGE).map(([a, [c, t]]) => ({ label: a, icon: (x, y) => badge(x, y, 4, c, t) })),
+    { label: 'Highchair', icon: (x, y) => badge(x, y, 4, '#555', 'HC') },
+    { label: 'Wheelchair (no chair)', icon: (x, y) => `<rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="11" rx="2" fill="#fff" stroke="#333" stroke-width=".7"/>` }];
+  const fs = 7.5, rows = [];
+  const flow = (list, x0) => { let x = x0, y = rows.length ? rows[rows.length - 1] : 0; const out = []; for (const it of list) { const w = 16 + it.label.length * fs * .55 + 12; if (x + w > 712) { x = x0; y += 15; } out.push([it, x, y]); x += w; } rows.push(y); return out; };
+  let svg = `<rect x="0" y="0" width="720" height="1" fill="#ddd"/><text x="10" y="16" font-size="8" font-weight="700" fill="#111">DIETARY KEY</text>`;
+  const dItems = items.length ? flow(items, 80) : [];
+  if (!items.length) svg += `<text x="80" y="16" font-size="${fs}" fill="#777">No special dietary requirements yet</text>`;
+  const top2 = (dItems.length ? Math.max(...dItems.map(d => d[2])) : 0) + 17;
+  rows.push(top2);
+  svg += `<text x="10" y="${top2 + 16}" font-size="8" font-weight="700" fill="#111">SEAT MARKERS</text>`;
+  const mItems = flow(marks, 80);
+  for (const [it, x, y] of dItems.concat(mItems)) svg += it.icon(x + 6, y + 13.5) + `<text x="${x + 15}" y="${y + 16}" font-size="${fs}" fill="#111">${esc(it.label)}</text>`;
+  const h = Math.max(...mItems.map(m => m[2])) + 26;
+  return { svg, h };
 }
 function markersSvg(L) {
   const st = { zone: ['#111', '#fff', '#111'], door: ['#fff', '#111', '#111'], feature: ['#fff', '#7a5f2c', '#a8884f'] };
@@ -464,45 +525,54 @@ function imgFallback(el, fail) {
   });
 }
 function fitText(str, max, fs) { const n = Math.max(2, Math.floor(max / (fs * .56))); return str.length > n ? str.slice(0, n - 1) + '\u2026' : str; }
-function tableSvg(t, ev, guests) {
-  const seats = seatsFor(t);
+function tableSvg(t, ev, guests, ts) {
+  const seats = seatsFor(t, ts);
   const filled = seats.filter(p => ev.data.seats[seatKey(t, p)]).length;
   let s = `<g class="tb ${t.type === 'bridal' ? 'bridal' : ''} ${t.added ? 'added' : ''}" data-t="${t.id}">`;
   s += t.type === 'round' ? `<circle class="shape" cx="${t.x + t.w / 2}" cy="${t.y + t.h / 2}" r="${t.w / 2}"/>` : `<rect class="shape" x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="1.5"/>`;
   s += nameLabel(t, filled) + '</g>';
-  for (const p of seats) {
-    const key = seatKey(t, p), g = guests[ev.data.seats[key]];
-    s += `<g class="seat ${g ? 'f' : ''}" data-seat="${key}" ${g ? `data-g="${g.id}"` : ''}>`;
-    if (g && g.role) s += `<circle cx="${p.x}" cy="${p.y}" r="${SR + 1.5}" fill="none" stroke="#a8884f" stroke-width="1.5"/>`;
-    s += g && g.wheelchair ? `<rect class="c" x="${p.x - SR}" y="${p.y - SR}" width="${SR * 2}" height="${SR * 2}" rx="2"/>` : `<circle class="c" cx="${p.x}" cy="${p.y}" r="${SR}"/>`;
-    if (g) {
-      s += `<text x="${p.x}" y="${p.y + 1.6}" text-anchor="middle" font-size="${g.wheelchair || g.highchair ? 4.6 : 4.4}" font-weight="600" fill="#fff" font-family="Jost,sans-serif">${g.wheelchair ? '\u267F' : g.highchair ? 'HC' : esc(initials(g))}</text>`;
-      if (hasDiet(g)) s += `<circle cx="${p.x + SR * .78}" cy="${p.y - SR * .78}" r="2.1" fill="#2f6f4e" stroke="#fff" stroke-width=".6"/>`;
-    } else s += `<text x="${p.x}" y="${p.y + 1.4}" text-anchor="middle" font-size="3.8" fill="#999" font-family="Jost,sans-serif">${p.i + 1}</text>`;
-    s += '</g>';
-    if (g && S.showNames) {
-      const fs = p.fs, lh = fs * 1.12;
-      const tags = [g.role && ROLE_CODE[g.role], dietCode(g), AGE_CODE[g.age], g.highchair && 'HC', g.wheelchair && 'WCHAIR'].filter(Boolean);
-      const lines = [[fitText(g.first || '', p.maxW, fs), '#111', 600], [fitText(g.last || '', p.maxW, fs), '#111', 400]];
-      if (tags.length) lines.push([fitText(tags.join(' '), p.maxW, fs * .9), g.role ? '#7a5f2c' : '#2f6f4e', 600]);
-      const h = lines.length * lh;
-      let y0 = p.vpos === 'top' ? p.ly + fs : p.vpos === 'bottom' ? p.ly - h + fs * .85 : p.ly - h / 2 + fs * .85;
-      s += `<text class="lbl" pointer-events="none" x="${p.lx}" y="${y0}" text-anchor="${p.anchor}" font-size="${fs}">` +
-        lines.map((l, i) => `<tspan x="${p.lx}" ${i ? `dy="${lh}"` : ''} fill="${l[1]}" font-weight="${l[2]}" ${i === 2 ? `font-size="${fs * .9}"` : ''}>${esc(l[0])}</tspan>`).join('') + '</text>';
-    }
-  }
+  for (const p of seats) s += seatSvg(p, t, guests[ev.data.seats[seatKey(t, p)]]);
   return s;
 }
-function nameLabel(t, filled) {
-  const cx = t.x + t.w / 2, cy = t.y + t.h / 2, cnt = `<tspan font-weight="400" fill="#666" font-size="4.6"> ${filled}/${t.seats}</tspan>`;
-  const txt = (x, y, anchor, rot) => `<text class="lbl" x="${x}" y="${y}" text-anchor="${anchor}" font-size="5.8" font-weight="600" ${rot ? `transform="rotate(-90 ${x} ${y})"` : ''}>${esc(t.name)}${cnt}</text>`;
-  if (t.type === 'round') return `<text class="lbl" x="${cx}" y="${cy}" text-anchor="middle" font-size="6.2" font-weight="600">${esc(t.name)}<tspan x="${cx}" dy="6.5" font-size="4.6" font-weight="400" fill="#666">${filled}/${t.seats}</tspan></text>`;
-  if (t.type === 'bridal') {
-    if (t.side === 'top') return txt(cx, t.y + t.h - 4, 'middle');
-    if (t.side === 'bottom') return txt(cx, t.y + 8, 'middle');
-    return txt(t.side === 'right' ? t.x + t.w * .3 : t.x + t.w * .75, cy, 'middle', true);
+function seatSvg(p, t, g) {
+  const { x, y, r } = p, key = seatKey(t, p);
+  let s = `<g class="seat ${g ? 'f' : ''}" data-seat="${key}" ${g ? `data-g="${g.id}"` : ''}>`;
+  if (!g) return s + `<circle class="c" cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y + r * .2}" text-anchor="middle" font-size="${r * .55}" fill="#aaa" pointer-events="none">${p.i + 1}</text></g>`;
+  const fill = dietColor(g) || '#fff', ink = dietColor(g) ? inkOn(fill) : '#111';
+  if (g.role === 'MC') s += `<circle cx="${x}" cy="${y}" r="${r + 1.8}" fill="none" stroke="#d32f2f" stroke-width="2.2"/>`;
+  else if (g.role) s += `<circle cx="${x}" cy="${y}" r="${r + 1.6}" fill="none" stroke="#b8860b" stroke-width="1.8"/>`;
+  s += g.wheelchair ? `<rect class="c" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" rx="2" style="fill:${fill}"/>` : `<circle class="c" cx="${x}" cy="${y}" r="${r}" style="fill:${fill}"/>`;
+  // name: first name + last initial, as large as fits
+  const maxW = r * 1.86, cw = .57;
+  let lines, fs = Math.min(6.6, r * .62);
+  if (!S.showNames) { lines = [initials(g)]; fs = r * .7; }
+  else {
+    const one = shortName(g);
+    if (one.length * fs * cw <= maxW) lines = [one];
+    else {
+      const first = g.first || '', ini = g.last ? g.last.trim()[0].toUpperCase() + '.' : '';
+      lines = ini ? [first, ini] : [first];
+      fs = Math.min(fs, maxW / (Math.max(...lines.map(l => l.length)) * cw));
+      if (fs < 3.8) { fs = 3.8; const n = Math.floor(maxW / (fs * cw)); lines[0] = first.length > n ? first.slice(0, n - 1) + '\u2026' : first; }
+    }
   }
-  return t.h > t.w ? txt(cx, t.y - 3, 'middle') : txt(t.x - 3, cy + 2, 'end');
+  const role = g.role ? ROLE_CODE[g.role] : '', rfs = Math.max(3.2, fs * .66);
+  const lh = fs * 1.05, total = lines.length * lh + (role ? rfs * 1.1 : 0);
+  let ty = y - total / 2 + fs * .8;
+  s += `<text text-anchor="middle" pointer-events="none" font-weight="600" fill="${ink}">` + lines.map((l, i) => `<tspan x="${x}" y="${ty + i * lh}" font-size="${fs}">${esc(l)}</tspan>`).join('') +
+    (role ? `<tspan x="${x}" y="${ty + lines.length * lh - fs * .05 + rfs * .25}" font-size="${role.length > 4 ? rfs * .8 : rfs}" font-weight="700" fill="${ink === '#fff' ? '#fff' : g.role === 'MC' ? '#c62828' : '#8a5a00'}">${esc(role)}</tspan>` : '') + '</text>';
+  const br = Math.max(2.6, r * .34);
+  if (AGE_BADGE[g.age]) s += badge(x + r * .74, y + r * .74, br, ...AGE_BADGE[g.age]);
+  if (g.highchair) s += badge(x - r * .74, y + r * .74, br, '#555', 'HC');
+  return s + '</g>';
+}
+function nameLabel(t, filled) {
+  const cx = t.x + t.w / 2, cy = t.y + t.h / 2;
+  const rot = t.type !== 'round' && t.h > t.w * 1.6 && t.w < 60;
+  const span = rot ? t.h : t.w, thick = rot ? t.w : t.h;
+  const fs = Math.max(5, Math.min(t.type === 'round' ? 10 : 11, span / (t.name.length * .62 + 1), thick * .42));
+  const tr = rot ? `transform="rotate(-90 ${cx} ${cy})"` : '';
+  return `<text class="lbl" x="${cx}" y="${cy + fs * .2}" text-anchor="middle" font-size="${fs}" font-weight="700" ${tr}>${esc(t.name)}<tspan x="${cx}" dy="${fs * .95}" font-size="${fs * .55}" font-weight="400" fill="#777">${filled}/${t.seats}</tspan></text>`;
 }
 function renderList() {
   const ev = S.ev, ts = tablesOf(ev), guests = Object.fromEntries(ev.data.guests.map(g => [g.id, g])), si = seatIndex(ev);
@@ -613,6 +683,7 @@ function normRole(v) {
   if (/best ?man/.test(lc)) return 'Best Man';
   for (const r of ROLES.slice(1, 5)) { const [p, , side] = r.toLowerCase().split(' ').filter(w => w !== 'the'); if (lc.includes(p) && lc.includes(side)) return r; }
   if (/vip/.test(lc)) return 'VIP';
+  if (/^(mc|emcee|m c)$|master of ceremon/.test(lc)) return 'MC';
   return '';
 }
 async function importExcel(file) {
@@ -683,7 +754,7 @@ function tablePop(tid, x, y) {
 
 /* ---------- planner events (pointer drag works with mouse, pen and touch) ---------- */
 let D = null;
-function svgPt(e) { const svg = $('#plan'); const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function svgPt(e) { const svg = $('#plan'); const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform($('#planG').getScreenCTM().inverse()); }
 function hiSeat(el) { $$('.seat.hot').forEach(s => s.classList.remove('hot')); if (el) el.classList.add('hot'); }
 function bindPlanner() {
   const P = $('#planner');
@@ -765,7 +836,7 @@ let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTime
 
 /* ---------- sample data (demo only) ---------- */
 function sampleEvent() {
-  const raw = `Kelly,Tilse,,Adult,,,Couple|Sam,Rowe,,Adult,,,Couple|Jess,Tilse,,Adult,,,Maid of Honour|Liam,Carter,,Adult,,,Best Man|Anne,Tilse,Gluten free,Adult,,,Mother of the Bride|Graham,Tilse,,Adult,,,Father of the Bride|Margaret,Rowe,,Adult,,,Mother of the Groom|Peter,Rowe,,Adult,,,Father of the Groom|Nana,Joyce,Dairy free,Adult,,yes,VIP|Grandad,Bill,,Adult,,,VIP|Chloe,Nguyen,Vegetarian,Adult|Daniel,Nguyen,,Adult|Mia,Nguyen,,Infant,yes|Ethan,Nguyen,,Child|Sophie,Martin,Vegan,Adult|Josh,Martin,,Adult|Ruby,Martin,,Adolescent|Olivia,Brown,Coeliac,Adult|Tom,Brown,,Adult|Hannah,Walsh,,Adult|Ben,Walsh,Nut allergy,Adult|Emily,Clarke,,Adult|Jack,Clarke,,Adult|Zoe,Patel,Halal,Adult|Arjun,Patel,Halal,Adult|Grace,Kelly,,Adult|Noah,Kelly,,Adult|Isla,Fraser,Pescatarian,Adult|Lachlan,Fraser,,Adult|Amelia,Stone,,Adult|Harry,Stone,,Adult|Lucy,Evans,,Adult|Oscar,Evans,,Child|Ella,Reid,Vegetarian,Adult|Sean,Reid,,Adult|Kate,Murphy,,Adult|Ryan,Murphy,Seafood allergy,Adult|Leah,Wood,,Adult|Matt,Wood,,Adult|Sarah,Hughes,,Adult`;
+  const raw = `Kelly,Tilse,,Adult,,,Couple|Sam,Rowe,,Adult,,,Couple|Jess,Tilse,,Adult,,,Maid of Honour|Liam,Carter,,Adult,,,Best Man|Anne,Tilse,Gluten free,Adult,,,Mother of the Bride|Graham,Tilse,,Adult,,,Father of the Bride|Margaret,Rowe,,Adult,,,Mother of the Groom|Peter,Rowe,,Adult,,,Father of the Groom|Nana,Joyce,Dairy free,Adult,,yes,VIP|Grandad,Bill,,Adult,,,VIP|Chloe,Nguyen,Vegetarian,Adult|Daniel,Nguyen,,Adult|Mia,Nguyen,,Infant,yes|Ethan,Nguyen,,Child|Sophie,Martin,Vegan,Adult|Josh,Martin,,Adult|Ruby,Martin,,Adolescent|Olivia,Brown,Coeliac,Adult|Tom,Brown,,Adult|Hannah,Walsh,,Adult|Ben,Walsh,Nut allergy,Adult|Emily,Clarke,,Adult|Jack,Clarke,,Adult|Zoe,Patel,Halal,Adult|Arjun,Patel,Halal,Adult|Grace,Kelly,,Adult|Noah,Kelly,,Adult|Isla,Fraser,Pescatarian,Adult|Lachlan,Fraser,,Adult|Amelia,Stone,,Adult|Harry,Stone,,Adult|Lucy,Evans,,Adult|Oscar,Evans,,Child|Ella,Reid,Vegetarian,Adult|Sean,Reid,,Adult|Kate,Murphy,,Adult|Ryan,Murphy,Seafood allergy,Adult|Leah,Wood,,Adult|Matt,Wood,,Adult|Sarah,Hughes,,Adult|Luke,De Gee,,Adult,,,MC|Ava,Walsh,No mushrooms,Child`;
   const guests = raw.split('|').map((r, i) => { const [first, last, diet, age, hc, wc, role] = r.split(','); return { id: 'sg' + i, first, last, diet: diet || '', age: age || 'Adult', highchair: !!hc, wheelchair: !!wc, role: role || '', notes: '' }; });
   const seats = {};
   // bridal table t0 (14 seats): couple + wedding party in the middle
