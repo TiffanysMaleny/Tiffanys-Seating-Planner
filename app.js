@@ -1,0 +1,740 @@
+/* Tiffany's Maleny – wedding seating planner
+   Plain JavaScript, no build step. Two storage modes:
+   - DEMO  (no Supabase keys in config.js): everything is kept in this browser's localStorage.
+   - LIVE  (Supabase keys set): couples sign in with an emailed link, data is stored in Supabase.
+*/
+{
+const CFG = window.TM_CONFIG || {};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = (p = '') => p + Math.random().toString(36).slice(2, 9);
+const clone = o => JSON.parse(JSON.stringify(o));
+let toastT;
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), ms); }
+function fmtDate(d) { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); }
+
+/* ---------- guest attributes ---------- */
+const ROLES = ['VIP', 'Mother of the Bride', 'Father of the Bride', 'Mother of the Groom', 'Father of the Groom', 'Best Man', 'Maid of Honour', 'Couple'];
+const ROLE_CODE = { 'VIP': 'VIP', 'Mother of the Bride': 'MOB', 'Father of the Bride': 'FOB', 'Mother of the Groom': 'MOG', 'Father of the Groom': 'FOG', 'Best Man': 'BEST MAN', 'Maid of Honour': 'MOH', 'Couple': 'COUPLE' };
+const AGES = ['Adult', 'Adolescent', 'Child', 'Infant'];
+const AGE_CODE = { Adult: '', Adolescent: 'ADOL', Child: 'CHILD', Infant: 'INFANT' };
+const DIETS = ['Vegetarian', 'Vegan', 'Gluten free', 'Coeliac', 'Dairy free', 'Nut allergy', 'Seafood allergy', 'Halal', 'Kosher', 'Pescatarian'];
+const DIET_CODE = { vegetarian: 'VEG', vegan: 'VEGAN', 'gluten free': 'GF', coeliac: 'COELIAC', 'dairy free': 'DF', 'nut allergy': 'NUT', 'seafood allergy': 'SEAFOOD', halal: 'HALAL', kosher: 'KOSHER', pescatarian: 'PESC' };
+const hasDiet = g => g.diet && !/^(none|nil|n\/a|no|-)$/i.test(g.diet.trim());
+const dietCode = g => hasDiet(g) ? (DIET_CODE[g.diet.trim().toLowerCase()] || g.diet.trim().toUpperCase().slice(0, 9)) : '';
+const fullName = g => `${g.first} ${g.last}`.trim();
+const initials = g => ((g.first || ' ')[0] + (g.last || ' ')[0]).toUpperCase().trim();
+function guestTags(g) {
+  const t = [];
+  if (g.role) t.push(['r', g.role]);
+  if (hasDiet(g)) t.push(['d', g.diet]);
+  if (g.age && g.age !== 'Adult') t.push(['a', g.age]);
+  if (g.highchair) t.push(['h', 'Highchair']);
+  if (g.wheelchair) t.push(['h', 'Wheelchair – no chair']);
+  return t;
+}
+const tagsHtml = g => `<div class="tags">${guestTags(g).map(([k, v]) => `<span class="tag ${k}">${esc(v)}</span>`).join('')}</div>`;
+
+/* ---------- storage ---------- */
+const LS_KEY = 'tm-seating-demo-v1';
+const DemoStore = {
+  mode: 'demo', db: null,
+  load() {
+    if (this.db) return this.db;
+    try { this.db = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { this.db = null; }
+    if (!this.db || !Array.isArray(this.db.events)) this.db = { events: [sampleEvent()], session: null };
+    return this.db;
+  },
+  persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(this.db)); } catch (e) { } },
+  async session() { return this.load().session; },
+  async signInCouple(email, code) {
+    const ev = this.load().events.find(e => e.email.toLowerCase() === email.trim().toLowerCase() && e.code === code.trim().toUpperCase());
+    if (!ev) throw new Error('That email and access code don\u2019t match a booking. Check with the Tiffany\u2019s team.');
+    this.db.session = { email: ev.email, role: 'couple', eventId: ev.id }; this.persist(); return this.db.session;
+  },
+  async signInStaff() { this.load().session = { email: 'staff', role: 'staff' }; this.persist(); return this.db.session; },
+  async signOut() { this.load().session = null; this.persist(); },
+  async listEvents() { return clone(this.load().events); },
+  async getEvent(id) { const e = this.load().events.find(e => e.id === id); return e ? clone(e) : null; },
+  async createEvent(ev) { ev.id = uid('ev'); ev.code = Math.random().toString(36).slice(2, 8).toUpperCase(); this.load().events.push(clone(ev)); this.persist(); return ev; },
+  async updateEvent(ev) { const db = this.load(); const i = db.events.findIndex(e => e.id === ev.id); if (i > -1) db.events[i] = clone(ev); this.persist(); },
+  async saveData(id, data) { const e = this.load().events.find(e => e.id === id); if (e) { e.data = clone(data); e.updatedAt = Date.now(); this.persist(); } },
+  async deleteEvent(id) { const db = this.load(); db.events = db.events.filter(e => e.id !== id); this.persist(); },
+  async invite() { }
+};
+
+const SupaStore = {
+  mode: 'live', sb: null,
+  init() { this.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); this.sb.auth.onAuthStateChange(() => route()); },
+  row2ev: r => ({ id: r.id, coupleNames: r.couple_names, email: r.couple_email, date: r.wedding_date, layoutId: r.layout_id, data: r.data || {}, updatedAt: r.updated_at }),
+  async session() {
+    const { data: { session } } = await this.sb.auth.getSession();
+    if (!session) return null;
+    const email = session.user.email;
+    const { data: staff } = await this.sb.rpc('is_staff');
+    if (staff) return { email, role: 'staff' };
+    const { data } = await this.sb.from('events').select('id').limit(1);
+    return { email, role: 'couple', eventId: data && data[0] && data[0].id };
+  },
+  async sendLink(email) {
+    const { error } = await this.sb.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: location.href.split('#')[0] } });
+    if (error) throw error;
+  },
+  async signOut() { await this.sb.auth.signOut(); },
+  async listEvents() { const { data, error } = await this.sb.from('events').select('*').order('wedding_date'); if (error) throw error; return data.map(this.row2ev); },
+  async getEvent(id) { const { data } = await this.sb.from('events').select('*').eq('id', id).maybeSingle(); return data ? this.row2ev(data) : null; },
+  async createEvent(ev) {
+    const { data, error } = await this.sb.from('events').insert({ couple_names: ev.coupleNames, couple_email: ev.email.trim().toLowerCase(), wedding_date: ev.date || null, layout_id: ev.layoutId, data: ev.data }).select().single();
+    if (error) throw error; return this.row2ev(data);
+  },
+  async updateEvent(ev) {
+    const { error } = await this.sb.from('events').update({ couple_names: ev.coupleNames, couple_email: ev.email.trim().toLowerCase(), wedding_date: ev.date || null, layout_id: ev.layoutId, data: ev.data }).eq('id', ev.id);
+    if (error) throw error;
+  },
+  async saveData(id, data) { const { error } = await this.sb.from('events').update({ data }).eq('id', id); if (error) throw error; },
+  async deleteEvent(id) { const { error } = await this.sb.from('events').delete().eq('id', id); if (error) throw error; },
+  async invite(ev) { await this.sendLink(ev.email); }
+};
+const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
+const store = LIVE ? SupaStore : DemoStore;
+if (LIVE) store.init();
+
+/* ---------- app state ---------- */
+const S = { layouts: [], byId: {}, session: null, ev: null, view: 'chart', zoom: 1, showNames: true, filter: 'all', q: '', sel: null, hist: [], newOpen: false, pick: null };
+const emptyData = () => ({ removed: [], added: [], names: {}, guests: [], seats: {} });
+
+/* ---------- layout geometry ---------- */
+function prepLayout(L) {
+  const guestT = L.tables.filter(t => t.type !== 'bridal').slice().sort((a, b) => (Math.round(a.y / 70) - Math.round(b.y / 70)) || (a.x - b.x));
+  guestT.forEach((t, i) => t.defName = 'Table ' + (i + 1));
+  L.tables.forEach(t => { if (t.type === 'bridal') t.defName = 'Bridal table'; });
+  L.baseGuestSeats = guestT.reduce((s, t) => s + t.seats, 0);
+  const seen = {}; L.templates = [];
+  guestT.forEach(t => {
+    const k = t.type === 'round' ? 'round' : `long-${t.w > t.h ? 'h' : 'v'}-${t.seats}`;
+    if (seen[k]) return; seen[k] = 1;
+    L.templates.push({ key: k, type: t.type, w: t.w, h: t.h, seats: t.seats, sides: t.sides && clone(t.sides), double: t.double,
+      label: t.type === 'round' ? 'Round · 10' : `Long · ${Object.values(t.sides).join('/')}` });
+  });
+}
+function tablesOf(ev) {
+  const L = S.byId[ev.layoutId]; const d = ev.data;
+  const base = L.tables.filter(t => !d.removed.includes(t.id)).map(t => ({ ...t }));
+  const all = base.concat(d.added.map(t => ({ ...t, added: true })));
+  all.forEach(t => t.name = d.names[t.id] || t.defName || 'Table');
+  return all;
+}
+const SR = 6.3;
+function seatsFor(t) {
+  const out = [];
+  if (t.type === 'round') {
+    const cx = t.x + t.w / 2, cy = t.y + t.h / 2, r = t.w / 2, n = t.seats;
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + 2 * Math.PI * i / n, c = Math.cos(a), s = Math.sin(a);
+      const lr = r - 6;
+      out.push({ i, x: cx + (r + SR + 1.2) * c, y: cy + (r + SR + 1.2) * s, lx: cx + lr * c, ly: cy + lr * s,
+        anchor: c > .3 ? 'end' : c < -.3 ? 'start' : 'middle', vpos: s < -.55 ? 'top' : s > .55 ? 'bottom' : 'mid', fs: 4.3, maxW: 26 });
+    }
+    return out;
+  }
+  const sides = t.type === 'bridal' ? { [t.side]: t.seats } : t.sides;
+  let i = 0;
+  for (const side of ['top', 'bottom', 'left', 'right']) {
+    const n = sides[side]; if (!n) continue;
+    if (side === 'top' || side === 'bottom') {
+      const step = t.w / n;
+      for (let k = 0; k < n; k++) {
+        const x = t.x + step * (k + .5);
+        out.push({ i: i++, x, y: side === 'top' ? t.y - SR + 1.5 : t.y + t.h + SR - 1.5, lx: x, ly: side === 'top' ? t.y + 2.5 : t.y + t.h - 2.5,
+          anchor: 'middle', vpos: side === 'top' ? 'top' : 'bottom', fs: Math.min(4.3, step / 5.2), maxW: step - 2 });
+      }
+    } else {
+      const step = t.h / n;
+      for (let k = 0; k < n; k++) {
+        const y = t.y + step * (k + .5);
+        out.push({ i: i++, x: side === 'left' ? t.x - SR + 1.5 : t.x + t.w + SR - 1.5, y, lx: side === 'left' ? t.x + 3 : t.x + t.w - 3, ly: y,
+          anchor: side === 'left' ? 'start' : 'end', vpos: 'mid', fs: Math.min(4.3, step / 4.4), maxW: t.w / 2 - 4 });
+      }
+    }
+  }
+  return out;
+}
+const seatKey = (t, s) => `${t.id}:${s.i}`;
+function seatLabel(ev, key) {
+  if (!key) return 'Not seated';
+  const [tid, i] = key.split(':'); const t = tablesOf(ev).find(t => t.id === tid);
+  return t ? `${t.name} · seat ${+i + 1}` : 'Not seated';
+}
+function seatIndex(ev) { const m = {}; for (const [k, g] of Object.entries(ev.data.seats)) m[g] = k; return m; }
+
+/* ---------- routing ---------- */
+async function route() {
+  closePop();
+  try { S.session = await store.session(); } catch (e) { S.session = null; }
+  const h = location.hash.slice(1);
+  $('#signOut').classList.toggle('hidden', !S.session);
+  $('#who').textContent = S.session ? (S.session.role === 'staff' ? 'Venue staff' : S.session.email) : '';
+  if (!S.session) return viewLogin();
+  if (S.session.role === 'staff') {
+    if (h.startsWith('plan-')) return openPlanner(h.slice(5));
+    return viewStaff();
+  }
+  if (!S.session.eventId) return viewMessage('We couldn\u2019t find a wedding for this email', 'Please contact the Tiffany\u2019s team so we can link your booking.');
+  return openPlanner(S.session.eventId);
+}
+function setTop(title, sub) { $('#topEv').innerHTML = `<b>${esc(title)}</b><span>${esc(sub)}</span>`; }
+function viewMessage(t, p) { setTop('Seating planner', ''); $('#view').innerHTML = `<div class="dash"><h1>${esc(t)}</h1><p class="muted">${esc(p)}</p></div>`; }
+
+/* ---------- login ---------- */
+function viewLogin(tab = 'couple', sent = false) {
+  setTop('Seating planner', 'Plan who sits where at your reception');
+  const demo = store.mode === 'demo';
+  $('#view').innerHTML = `<div class="login">
+    <div class="art">${loginArt()}<h1>Your reception, table by table.</h1><p>Your floor plan is already set up from your planning meeting. Add your guests, then place each one at their table.</p></div>
+    <form id="loginForm" novalidate>
+      <h2>Sign in</h2><p class="muted">Use the email you gave us at your planning meeting.</p>
+      <div class="tabs"><button type="button" data-tab="couple" class="${tab === 'couple' ? 'on' : ''}">Couples</button><button type="button" data-tab="staff" class="${tab === 'staff' ? 'on' : ''}">Tiffany's staff</button></div>
+      ${tab === 'couple' ? `
+        <div class="field"><label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="email" required></div>
+        ${demo ? `<div class="field"><label for="lgCode">Access code</label><input id="lgCode" type="text" autocomplete="off" style="text-transform:uppercase"></div>` : ''}
+        <button class="btn" style="width:100%">${demo ? 'Open my seating plan' : 'Email me a sign-in link'}</button>
+        ${sent ? `<p class="demo">Check your inbox – we\u2019ve sent you a sign-in link.</p>` : ''}
+        ${demo ? `<p class="demo"><b>Demo mode.</b> Sample couple: <b>kelly@example.com</b>, code <b>TIFF26</b>. In the live version couples get a one-tap sign-in link by email instead of a code.</p>` : ''}`
+      : `${demo ? `<p>Open the venue dashboard to set up couples, choose their floor plan and send their invitation.</p><button class="btn" style="width:100%">Open venue dashboard</button><p class="demo"><b>Demo mode.</b> In the live version staff sign in with their own email link too, and only emails on your staff list get the dashboard.</p>`
+          : `<div class="field"><label for="lgEmail">Staff email</label><input id="lgEmail" type="email" autocomplete="email"></div><button class="btn" style="width:100%">Email me a sign-in link</button>${sent ? `<p class="demo">Check your inbox for the sign-in link.</p>` : ''}`}`}
+    </form></div>`;
+  $$('.tabs button').forEach(b => b.onclick = () => viewLogin(b.dataset.tab));
+  $('#loginForm').onsubmit = async e => {
+    e.preventDefault();
+    try {
+      if (demo && tab === 'staff') { await store.signInStaff(); location.hash = 'staff'; return route(); }
+      const email = $('#lgEmail').value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) return toast('Please enter your email address');
+      if (demo) { await store.signInCouple(email, $('#lgCode').value); location.hash = 'plan'; return route(); }
+      await store.sendLink(email); viewLogin(tab, true);
+    } catch (err) { toast(err.message || 'Sign-in failed', 4500); }
+  };
+}
+function loginArt() {
+  // decorative floor plan of round tables in white line
+  let s = '<svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".22">';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const x = 90 + c * 140 + (r % 2) * 70, y = 70 + r * 120;
+    s += `<circle cx="${x}" cy="${y}" r="34"/>`;
+    for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283; s += `<circle cx="${(x + 44 * Math.cos(a)).toFixed(1)}" cy="${(y + 44 * Math.sin(a)).toFixed(1)}" r="6"/>`; }
+  }
+  return s + '</g></svg>';
+}
+
+/* ---------- staff dashboard ---------- */
+async function viewStaff() {
+  setTop('Venue dashboard', store.mode === 'demo' ? 'Demo mode – data is kept in this browser only' : 'Couples and their floor plans');
+  let evs = [];
+  try { evs = await store.listEvents(); } catch (e) { toast(e.message); }
+  const np = S.newOpen;
+  $('#view').innerHTML = `<div class="dash">
+    <div class="head"><div><h1>Couples</h1><p class="muted" style="margin:4px 0 0">Set each couple up after their planning meeting. They only ever see their own floor plan.</p></div>
+      <button class="btn" id="newBtn">${np ? 'Close' : 'New couple'}</button></div>
+    ${np ? newCoupleForm() : ''}
+    <div class="couples">${evs.length ? evs.map(coupleRow).join('') : '<p class="muted" style="padding:20px 0">No couples yet.</p>'}</div>
+  </div>`;
+  $('#newBtn').onclick = () => { S.newOpen = !S.newOpen; S.pick = null; viewStaff(); };
+  if (np) bindNewCouple();
+  $$('[data-open]').forEach(b => b.onclick = () => { location.hash = 'plan-' + b.dataset.open; });
+  $$('[data-del]').forEach(b => b.onclick = () => {
+    const ev = evs.find(e => e.id === b.dataset.del);
+    confirmBox('Delete this couple?', `${ev.coupleNames} and their whole guest list will be deleted. This can\u2019t be undone.`, 'Delete', async () => { await store.deleteEvent(ev.id); viewStaff(); });
+  });
+  $$('[data-inv]').forEach(b => b.onclick = () => showInvite(evs.find(e => e.id === b.dataset.inv)));
+  $$('[data-lay]').forEach(b => b.onclick = () => changeLayout(evs.find(e => e.id === b.dataset.lay)));
+}
+function coupleRow(ev) {
+  const L = S.byId[ev.layoutId]; const d = ev.data || emptyData();
+  const n = (d.guests || []).length, seated = Object.keys(d.seats || {}).length;
+  return `<div class="crow"><div><b>${esc(ev.coupleNames)}</b><div class="muted" style="font-size:13px">${esc(ev.email)}</div></div>
+    <div style="font-size:13px">${esc(fmtDate(ev.date)) || '<span class="muted">No date</span>'}</div>
+    <div style="font-size:13px">${L ? `<b style="font-family:var(--sans);font-size:13px">${esc(L.section)}</b><br>${esc(L.style)} · max ${L.maxGuests}${L.plusBridal ? ' + bridal' : ''} <span class="muted">(PDF p.${L.page})</span>` : 'Unknown layout'}</div>
+    <div style="font-size:13px">${seated}/${n} seated<div class="bar"><i style="width:${n ? Math.round(seated / n * 100) : 0}%"></i></div></div>
+    <div class="acts"><button class="btn small" data-open="${esc(ev.id)}">Open planner</button><button class="btn ghost small" data-lay="${esc(ev.id)}">Change layout</button><button class="btn ghost small" data-inv="${esc(ev.id)}">${store.mode === 'demo' ? 'Access code' : 'Resend invite'}</button><button class="btn danger small" data-del="${esc(ev.id)}">Delete</button></div></div>`;
+}
+function newCoupleForm() {
+  return `<div class="panel"><h2 style="font-size:28px;margin-bottom:14px">New couple</h2>
+    <div class="grid2">
+      <div><label for="ncNames">Couple names</label><input id="ncNames" type="text" placeholder="e.g. Kelly &amp; Sam"></div>
+      <div><label for="ncEmail">Email for sign-in</label><input id="ncEmail" type="email"></div>
+      <div><label for="ncDate">Wedding date</label><input id="ncDate" type="date"></div>
+    </div>
+    <h3 style="font-size:22px;margin:22px 0 4px">Floor plan</h3><p class="muted" style="margin:0 0 10px;font-size:13px">Filter by guest numbers and style, then pick the layout you agreed at the planning meeting.</p>
+    <div id="pickWrap"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn" id="ncCreate">${store.mode === 'demo' ? 'Create couple' : 'Create couple & email invite'}</button></div></div>`;
+}
+function bindNewCouple() {
+  renderPicker($('#pickWrap'), S.pick, id => { S.pick = id; });
+  $('#ncCreate').onclick = async () => {
+    const names = $('#ncNames').value.trim(), email = $('#ncEmail').value.trim(), date = $('#ncDate').value;
+    if (!names || !/^\S+@\S+\.\S+$/.test(email)) return toast('Add the couple\u2019s names and a valid email');
+    if (!S.pick) return toast('Choose a floor plan');
+    try {
+      const ev = await store.createEvent({ coupleNames: names, email, date, layoutId: S.pick, data: emptyData() });
+      await store.invite(ev);
+      S.newOpen = false; S.pick = null; await viewStaff(); showInvite(ev);
+    } catch (e) { toast(e.message || 'Could not create couple', 4500); }
+  };
+}
+const pf = { section: '', style: '', guests: '' };
+function renderPicker(wrap, selected, onPick) {
+  const secs = [...new Set(S.layouts.map(l => l.section))], styles = [...new Set(S.layouts.map(l => l.style))];
+  wrap.innerHTML = `<div class="filters">
+      <div><label for="pfG">Guest numbers</label><input id="pfG" type="number" min="1" inputmode="numeric" value="${esc(pf.guests)}" placeholder="e.g. 85"></div>
+      <div><label for="pfS">Bridal table position</label><select id="pfS"><option value="">All</option>${secs.map(s => `<option ${pf.section === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label for="pfT">Table style</label><select id="pfT"><option value="">All</option>${styles.map(s => `<option ${pf.style === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+      <div class="muted" style="font-size:13px" id="pfCount"></div></div><div class="picker" id="pickGrid"></div>`;
+  const draw = () => {
+    const g = +pf.guests || 0;
+    let list = S.layouts.filter(l => (!pf.section || l.section === pf.section) && (!pf.style || l.style === pf.style));
+    list = list.map(l => ({ l, fits: !g || l.maxGuests >= g })).sort((a, b) => (b.fits - a.fits) || (g ? a.l.maxGuests - b.l.maxGuests : a.l.page - b.l.page));
+    $('#pfCount', wrap).textContent = `${list.filter(x => x.fits).length} layout${list.length === 1 ? '' : 's'} fit`;
+    $('#pickGrid', wrap).innerHTML = list.map(({ l, fits }) => `<button type="button" class="lay ${l.id === selected ? 'on' : ''}" data-l="${l.id}" style="${fits ? '' : 'opacity:.4'}">
+      <img src="plans/${l.id}-thumb.jpg" alt="" loading="lazy"><div><b>Max ${l.maxGuests}${l.plusBridal ? ' + bridal' : ''}</b>${esc(l.section)}<br>${esc(l.style)} · ${l.tables.filter(t => t.type !== 'bridal').length} tables <span class="muted">· PDF p.${l.page}</span></div></button>`).join('');
+    $$('.lay', wrap).forEach(b => b.onclick = () => { selected = b.dataset.l; onPick(selected); $$('.lay', wrap).forEach(x => x.classList.toggle('on', x === b)); });
+  };
+  $('#pfG', wrap).oninput = e => { pf.guests = e.target.value; draw(); };
+  $('#pfS', wrap).onchange = e => { pf.section = e.target.value; draw(); };
+  $('#pfT', wrap).onchange = e => { pf.style = e.target.value; draw(); };
+  draw();
+}
+function showInvite(ev) {
+  const demo = store.mode === 'demo';
+  const url = location.href.split('#')[0];
+  openModal(`<h2>${esc(ev.coupleNames)} are set up</h2>
+    ${demo ? `<p>Share these details with the couple:</p><p style="font-size:17px;line-height:1.8">Email: <b>${esc(ev.email)}</b><br>Access code: <b style="letter-spacing:.1em">${esc(ev.code)}</b></p><p class="muted" style="font-size:13px">Demo mode: in the live version the couple is emailed a one-tap sign-in link instead of a code.</p>`
+      : `<p>We\u2019ve emailed a sign-in link to <b>${esc(ev.email)}</b>. They can also sign in any time at:</p><p><b>${esc(url)}</b></p>`}
+    <div class="acts"><button class="btn ghost" id="mCopy">Copy message</button><button class="btn" data-close>Done</button></div>`);
+  $('#mCopy').onclick = async () => {
+    const msg = `Hi ${ev.coupleNames},\n\nYour Tiffany's Maleny seating planner is ready, with the floor plan from your planning meeting already loaded.\n\nSign in at ${url}\nwith ${ev.email}${demo ? `\nAccess code: ${ev.code}` : ' – we\u2019ll email you a sign-in link.'}\n\nYou can upload your guest list from Excel and drag each guest to their seat.`;
+    try { await navigator.clipboard.writeText(msg); toast('Message copied'); } catch (e) { toast('Copy isn\u2019t available here'); }
+  };
+}
+function changeLayout(ev) {
+  let pick = ev.layoutId;
+  openModal(`<h2>Change floor plan</h2><p class="muted">The guest list is kept. Seat allocations and table changes are cleared because the tables are different.</p><div id="clPick"></div>
+    <div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="clSave">Use this floor plan</button></div>`, true);
+  renderPicker($('#clPick'), pick, id => pick = id);
+  $('#clSave').onclick = async () => {
+    if (pick === ev.layoutId) return closeModal();
+    ev.layoutId = pick; ev.data = { ...emptyData(), guests: ev.data.guests || [] };
+    await store.updateEvent(ev); closeModal(); toast('Floor plan changed'); viewStaff();
+  };
+}
+
+/* ---------- planner ---------- */
+async function openPlanner(id) {
+  const ev = await store.getEvent(id);
+  if (!ev) return viewMessage('Wedding not found', 'It may have been deleted.');
+  ev.data = Object.assign(emptyData(), ev.data || {});
+  if (!S.byId[ev.layoutId]) return viewMessage('Floor plan missing', 'This couple\u2019s floor plan isn\u2019t in the app any more. Please choose a new one from the dashboard.');
+  if (!S.ev || S.ev.id !== ev.id) { S.hist = []; S.sel = null; }
+  S.ev = ev;
+  const L = S.byId[ev.layoutId];
+  setTop(ev.coupleNames, `${fmtDate(ev.date)}${ev.date ? ' · ' : ''}${L.section} · max ${L.maxGuests}${L.plusBridal ? ' + bridal' : ''}`);
+  $('#view').innerHTML = `<div class="planner" id="planner">
+    <aside class="side" id="side">
+      ${S.session.role === 'staff' ? `<section style="padding:8px 16px"><a href="#staff" style="color:inherit;font-size:13px">\u2190 Back to all couples</a></section>` : ''}
+      <section><h3>Tables</h3><div class="addt" id="addT"></div><div id="removedT" style="font-size:13px;margin-top:8px"></div></section>
+      <section><div class="gh"><h3>Guests</h3><div class="seg"><button data-f="all">All</button>|<button data-f="unseated">Unseated</button></div></div>
+        <div class="gbtns"><button class="btn wide" id="addG">Add guest</button>
+          <button class="btn ghost" id="upX">Upload Excel</button><a class="btn ghost" href="guest-template.xlsx" download="Tiffanys Maleny guest list template.xlsx">Excel template</a></div>
+        <input type="file" id="fileX" accept=".xlsx,.xls,.csv" class="hidden">
+        <input type="search" id="gq" placeholder="Search guests" style="margin-top:10px" value="${esc(S.q)}"></section>
+      <div class="glist" id="glist"></div>
+    </aside>
+    <div class="main" id="mainP">
+      <div class="tool">
+        <div class="seg2"><button data-v="chart">Chart</button><button data-v="list">List</button></div>
+        <div class="seg2"><button id="zOut" aria-label="Zoom out">\u2212</button><button id="zFit">Fit</button><button id="zIn" aria-label="Zoom in">+</button></div>
+        <label class="chk" style="margin:0;font-size:13px"><input type="checkbox" id="names" ${S.showNames ? 'checked' : ''}> Names</label>
+        <button class="btn ghost small" id="undo">Undo</button>
+        <button class="btn small" id="print">Print / PDF</button>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="canvas" id="canvas"></div>
+      <div class="listv hidden" id="listv"></div>
+      <div class="legend noprint">
+        <span><i style="background:#111"></i>Seated guest</span><span><i style="border:1px solid #999"></i>Empty seat</span>
+        <span><i style="background:#fff;box-shadow:0 0 0 2px var(--gold)"></i>Family role / VIP</span><span><i style="background:var(--green)"></i>Dietary</span>
+        <span><b style="color:#8a4a1a">HC</b> Highchair</span><span><b style="color:#8a4a1a">\u267F</b> Wheelchair (no chair)</span>
+        <span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table to rename or remove it</span></div>
+      <div class="notes" id="lnotes">${L.notes.length ? '<b>Floor plan notes:</b> ' + L.notes.map(esc).join(' \u00b7 ') : ''}</div>
+    </div></div>`;
+  bindPlanner();
+  renderAll();
+}
+function renderAll() { renderTablesSide(); renderGuests(); renderStats(); renderChart(); renderList(); syncTool(); }
+function syncTool() {
+  $$('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === S.view));
+  $$('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === S.filter));
+  $('#canvas').classList.toggle('hidden', S.view !== 'chart');
+  $('#listv').classList.toggle('hidden', S.view !== 'list');
+  $('#undo').disabled = !S.hist.length;
+}
+function renderTablesSide() {
+  const ev = S.ev, L = S.byId[ev.layoutId];
+  $('#addT').innerHTML = L.templates.map(t => `<button data-add="${t.key}" title="Add a ${esc(t.label)} table">${tplIcon(t)}<span>+ ${esc(t.label)}</span></button>`).join('');
+  const rem = L.tables.filter(t => ev.data.removed.includes(t.id));
+  $('#removedT').innerHTML = rem.length ? `<span class="muted">Removed:</span> ${rem.map(t => `<button class="btn ghost small" data-restore="${t.id}" style="margin:3px 3px 0 0">Restore ${esc(ev.data.names[t.id] || t.defName)}</button>`).join('')}` : '';
+}
+function tplIcon(t) {
+  if (t.type === 'round') return `<svg viewBox="0 0 40 26"><circle cx="20" cy="13" r="8" fill="none" stroke="#111"/>${[...Array(10)].map((_, i) => { const a = i / 10 * 6.283; return `<circle cx="${20 + 11.5 * Math.cos(a)}" cy="${13 + 11.5 * Math.sin(a)}" r="1.6" fill="#111"/>`; }).join('')}</svg>`;
+  const v = t.h > t.w;
+  return v ? `<svg viewBox="0 0 40 26"><rect x="16" y="2" width="8" height="22" fill="none" stroke="#111"/>${[...Array(5)].map((_, i) => `<circle cx="13" cy="${4.5 + i * 4.3}" r="1.4"/><circle cx="27" cy="${4.5 + i * 4.3}" r="1.4"/>`).join('')}</svg>`
+    : `<svg viewBox="0 0 40 26"><rect x="3" y="9" width="34" height="8" fill="none" stroke="#111"/>${[...Array(6)].map((_, i) => `<circle cx="${6 + i * 5.6}" cy="6" r="1.4"/><circle cx="${6 + i * 5.6}" cy="20" r="1.4"/>`).join('')}</svg>`;
+}
+function renderGuests() {
+  const ev = S.ev, si = seatIndex(ev), q = S.q.trim().toLowerCase();
+  let gs = ev.data.guests.slice().sort((a, b) => (a.last || '').localeCompare(b.last || '') || (a.first || '').localeCompare(b.first || ''));
+  if (S.filter === 'unseated') gs = gs.filter(g => !si[g.id]);
+  if (q) gs = gs.filter(g => (fullName(g) + ' ' + (g.diet || '') + ' ' + (g.role || '')).toLowerCase().includes(q));
+  const el = $('#glist'), top = el.scrollTop;
+  el.innerHTML = gs.length ? gs.map(g => `<div class="guest ${S.sel === g.id ? 'sel' : ''}" data-g="${g.id}" data-row="1">
+      <div class="av ${si[g.id] ? '' : 'empty'} ${g.role ? 'r' : ''}">${esc(initials(g))}</div>
+      <div class="nm">${esc(fullName(g))}<small>${esc(seatLabel(ev, si[g.id]))}</small>${tagsHtml(g)}</div></div>`).join('')
+    : `<div class="empty-note">${ev.data.guests.length ? (q ? 'No guests match your search.' : 'Everyone has a seat.') : '<b>No guests yet</b><br>Upload your Excel guest list, or add guests one at a time.'}</div>`;
+  el.scrollTop = top;
+}
+function renderStats() {
+  const ev = S.ev, L = S.byId[ev.layoutId], ts = tablesOf(ev);
+  const gSeats = ts.filter(t => t.type !== 'bridal').reduce((s, t) => s + t.seats, 0), bSeats = ts.filter(t => t.type === 'bridal').reduce((s, t) => s + t.seats, 0);
+  const n = ev.data.guests.length, seated = Object.keys(ev.data.seats).length;
+  const over = gSeats > Math.max(L.maxGuests, L.baseGuestSeats);
+  $('#stats').innerHTML = `<span><b>${seated}</b>/${n} seated</span><span><b>${gSeats + bSeats}</b> seats${bSeats ? ` (bridal ${bSeats})` : ''}</span>
+    <span class="${n > gSeats + bSeats ? 'warn' : ''}">Layout max <b>${L.maxGuests}</b>${L.plusBridal ? ' + bridal' : ''}</span>${over ? '<span class="warn">Over the layout maximum</span>' : ''}`;
+}
+function renderChart() {
+  const ev = S.ev, L = S.byId[ev.layoutId], cv = $('#canvas');
+  const sl = cv.scrollLeft, st = cv.scrollTop;
+  const fitW = Math.max(320, Math.min((cv.clientWidth || 900) - 32, ((cv.clientHeight || 700) - 32) * 4 / 3)), w = Math.round(fitW * S.zoom);
+  const guests = Object.fromEntries(ev.data.guests.map(g => [g.id, g]));
+  let s = `${S.sel ? `<div class="tapbar"><span>Tap a seat for <b>${esc(fullName(guests[S.sel] || {}))}</b></span><button id="tapX">Cancel</button></div>` : ''}
+    <svg id="plan" viewBox="0 0 720 540" width="${w}" height="${Math.round(w * .75)}" xmlns="http://www.w3.org/2000/svg">
+    <image href="plans/${L.id}.jpg" x="0" y="0" width="720" height="540"/>`;
+  for (const t of tablesOf(ev)) s += tableSvg(t, ev, guests);
+  s += '</svg>';
+  cv.innerHTML = s;
+  cv.scrollLeft = sl; cv.scrollTop = st;
+  const x = $('#tapX'); if (x) x.onclick = () => { S.sel = null; renderGuests(); renderChart(); };
+}
+function fitText(str, max, fs) { const n = Math.max(2, Math.floor(max / (fs * .56))); return str.length > n ? str.slice(0, n - 1) + '\u2026' : str; }
+function tableSvg(t, ev, guests) {
+  const seats = seatsFor(t);
+  const filled = seats.filter(p => ev.data.seats[seatKey(t, p)]).length;
+  let s = `<g class="tb ${t.type === 'bridal' ? 'bridal' : ''} ${t.added ? 'added' : ''}" data-t="${t.id}">`;
+  s += t.type === 'round' ? `<circle class="shape" cx="${t.x + t.w / 2}" cy="${t.y + t.h / 2}" r="${t.w / 2}"/>` : `<rect class="shape" x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="1.5"/>`;
+  s += nameLabel(t, filled) + '</g>';
+  for (const p of seats) {
+    const key = seatKey(t, p), g = guests[ev.data.seats[key]];
+    s += `<g class="seat ${g ? 'f' : ''}" data-seat="${key}" ${g ? `data-g="${g.id}"` : ''}>`;
+    if (g && g.role) s += `<circle cx="${p.x}" cy="${p.y}" r="${SR + 1.5}" fill="none" stroke="#a8884f" stroke-width="1.5"/>`;
+    s += g && g.wheelchair ? `<rect class="c" x="${p.x - SR}" y="${p.y - SR}" width="${SR * 2}" height="${SR * 2}" rx="2"/>` : `<circle class="c" cx="${p.x}" cy="${p.y}" r="${SR}"/>`;
+    if (g) {
+      s += `<text x="${p.x}" y="${p.y + 1.6}" text-anchor="middle" font-size="${g.wheelchair || g.highchair ? 4.6 : 4.4}" font-weight="600" fill="#fff" font-family="Jost,sans-serif">${g.wheelchair ? '\u267F' : g.highchair ? 'HC' : esc(initials(g))}</text>`;
+      if (hasDiet(g)) s += `<circle cx="${p.x + SR * .78}" cy="${p.y - SR * .78}" r="2.1" fill="#2f6f4e" stroke="#fff" stroke-width=".6"/>`;
+    } else s += `<text x="${p.x}" y="${p.y + 1.4}" text-anchor="middle" font-size="3.8" fill="#999" font-family="Jost,sans-serif">${p.i + 1}</text>`;
+    s += '</g>';
+    if (g && S.showNames) {
+      const fs = p.fs, lh = fs * 1.12;
+      const tags = [g.role && ROLE_CODE[g.role], dietCode(g), AGE_CODE[g.age], g.highchair && 'HC', g.wheelchair && 'WCHAIR'].filter(Boolean);
+      const lines = [[fitText(g.first || '', p.maxW, fs), '#111', 600], [fitText(g.last || '', p.maxW, fs), '#111', 400]];
+      if (tags.length) lines.push([fitText(tags.join(' '), p.maxW, fs * .9), g.role ? '#7a5f2c' : '#2f6f4e', 600]);
+      const h = lines.length * lh;
+      let y0 = p.vpos === 'top' ? p.ly + fs : p.vpos === 'bottom' ? p.ly - h + fs * .85 : p.ly - h / 2 + fs * .85;
+      s += `<text class="lbl" pointer-events="none" x="${p.lx}" y="${y0}" text-anchor="${p.anchor}" font-size="${fs}">` +
+        lines.map((l, i) => `<tspan x="${p.lx}" ${i ? `dy="${lh}"` : ''} fill="${l[1]}" font-weight="${l[2]}" ${i === 2 ? `font-size="${fs * .9}"` : ''}>${esc(l[0])}</tspan>`).join('') + '</text>';
+    }
+  }
+  return s;
+}
+function nameLabel(t, filled) {
+  const cx = t.x + t.w / 2, cy = t.y + t.h / 2, cnt = `<tspan font-weight="400" fill="#666" font-size="4.6"> ${filled}/${t.seats}</tspan>`;
+  const txt = (x, y, anchor, rot) => `<text class="lbl" x="${x}" y="${y}" text-anchor="${anchor}" font-size="5.8" font-weight="600" ${rot ? `transform="rotate(-90 ${x} ${y})"` : ''}>${esc(t.name)}${cnt}</text>`;
+  if (t.type === 'round') return `<text class="lbl" x="${cx}" y="${cy}" text-anchor="middle" font-size="6.2" font-weight="600">${esc(t.name)}<tspan x="${cx}" dy="6.5" font-size="4.6" font-weight="400" fill="#666">${filled}/${t.seats}</tspan></text>`;
+  if (t.type === 'bridal') {
+    if (t.side === 'top') return txt(cx, t.y + t.h - 4, 'middle');
+    if (t.side === 'bottom') return txt(cx, t.y + 8, 'middle');
+    return txt(t.side === 'right' ? t.x + t.w * .3 : t.x + t.w * .75, cy, 'middle', true);
+  }
+  return t.h > t.w ? txt(cx, t.y - 3, 'middle') : txt(t.x - 3, cy + 2, 'end');
+}
+function renderList() {
+  const ev = S.ev, ts = tablesOf(ev), guests = Object.fromEntries(ev.data.guests.map(g => [g.id, g])), si = seatIndex(ev);
+  const all = ev.data.guests, cnt = f => all.filter(f).length;
+  const diets = {}; all.filter(hasDiet).forEach(g => { const k = g.diet.trim(); diets[k] = (diets[k] || 0) + 1; });
+  let h = `<div class="summary">
+    <div><b>${all.length}</b><span>Guests</span></div><div><b>${Object.keys(ev.data.seats).length}</b><span>Seated</span></div>
+    <div><b>${cnt(hasDiet)}</b><span>Dietary requirements</span></div><div><b>${cnt(g => g.highchair)}</b><span>Highchairs</span></div>
+    <div><b>${cnt(g => g.wheelchair)}</b><span>Wheelchairs (no chair)</span></div>
+    <div><b>${cnt(g => g.age === 'Child')} / ${cnt(g => g.age === 'Adolescent')} / ${cnt(g => g.age === 'Infant')}</b><span>Children / adolescents / infants</span></div>
+    ${Object.keys(diets).length ? `<div style="flex-basis:100%;font-size:13px;color:inherit">${Object.entries(diets).map(([k, v]) => `${esc(k)} \u00d7 ${v}`).join(' \u00b7 ')}</div>` : ''}</div>`;
+  const num = t => t.type === 'bridal' ? -1 : +((t.name.match(/(\d+)/) || [])[1] || 999);
+  for (const t of ts.slice().sort((a, b) => num(a) - num(b) || a.name.localeCompare(b.name))) {
+    const rows = seatsFor(t).map(p => [p.i + 1, guests[ev.data.seats[seatKey(t, p)]]]).filter(r => r[1]);
+    h += `<div class="card"><h4>${esc(t.name)}<span>${rows.length}/${t.seats} seated</span></h4><table>${rows.map(([n, g]) => `<tr><td>${n}</td><td><b>${esc(fullName(g))}</b>${tagsHtml(g)}${g.notes ? `<div class="muted" style="font-size:12px">${esc(g.notes)}</div>` : ''}</td></tr>`).join('') || '<tr><td></td><td class="muted">No one seated yet</td></tr>'}</table></div>`;
+  }
+  const un = all.filter(g => !si[g.id]);
+  if (un.length) h += `<div class="card"><h4>Not seated yet<span>${un.length}</span></h4><table>${un.map(g => `<tr><td></td><td><b>${esc(fullName(g))}</b>${tagsHtml(g)}</td></tr>`).join('')}</table></div>`;
+  $('#listv').innerHTML = h;
+}
+
+/* ---------- changes, undo, saving ---------- */
+let saveT;
+function change(fn) {
+  S.hist.push(clone(S.ev.data)); if (S.hist.length > 60) S.hist.shift();
+  fn(S.ev.data);
+  queueSave(); renderAll();
+}
+function queueSave() {
+  $('#saveState').textContent = 'Saving\u2026';
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    try { await store.saveData(S.ev.id, S.ev.data); $('#saveState').textContent = 'All changes saved'; }
+    catch (e) { $('#saveState').textContent = 'Not saved – check your connection'; }
+  }, 500);
+}
+function undo() { if (!S.hist.length) return; S.ev.data = S.hist.pop(); queueSave(); renderAll(); toast('Undone'); }
+function assign(gid, key) {
+  change(d => {
+    const cur = d.seats[key]; if (cur === gid) return;
+    const prev = Object.keys(d.seats).find(k => d.seats[k] === gid);
+    if (prev) delete d.seats[prev];
+    if (cur && prev) d.seats[prev] = cur;
+    d.seats[key] = gid;
+  });
+}
+function unseat(gid) { change(d => { for (const k in d.seats) if (d.seats[k] === gid) delete d.seats[k]; }); }
+function clearTableSeats(d, tid) { for (const k in d.seats) if (k.startsWith(tid + ':')) delete d.seats[k]; }
+function addTable(key) {
+  const ev = S.ev, L = S.byId[ev.layoutId], tp = L.templates.find(t => t.key === key);
+  const gSeats = tablesOf(ev).filter(t => t.type !== 'bridal').reduce((s, t) => s + t.seats, 0);
+  const cap = Math.max(L.maxGuests, L.baseGuestSeats);
+  if (gSeats + tp.seats > cap) return openModal(`<h2>That\u2019s over this floor plan\u2019s limit</h2><p>This layout is approved for a maximum of <b>${L.maxGuests} guests${L.plusBridal ? ' plus the bridal table' : ''}</b>. Adding another ${tp.seats}-seat table would take you to ${gSeats + tp.seats} seats.</p><p class="muted">Please talk to the Tiffany\u2019s team${CFG.venueEmail ? ` (${esc(CFG.venueEmail)})` : ''} – they can suggest a floor plan that fits.</p><div class="acts"><button class="btn" data-close>OK</button></div>`);
+  const nums = tablesOf(ev).map(t => +((t.name.match(/^Table (\d+)$/) || [])[1] || 0));
+  const id = uid('a');
+  change(d => {
+    const k = d.added.length % 5;
+    d.added.push({ id, type: tp.type, w: tp.w, h: tp.h, seats: tp.seats, sides: tp.sides && clone(tp.sides), double: tp.double, x: 360 - tp.w / 2 + k * 14, y: 270 - tp.h / 2 + k * 14 });
+    d.names[id] = 'Table ' + (Math.max(0, ...nums) + 1);
+  });
+  toast('Table added in the middle of the room – drag it into place');
+}
+function removeTable(tid) {
+  const ev = S.ev, t = tablesOf(ev).find(t => t.id === tid);
+  const n = Object.keys(ev.data.seats).filter(k => k.startsWith(tid + ':')).length;
+  confirmBox(`Remove ${t.name}?`, n ? `${n} guest${n > 1 ? 's' : ''} seated here will go back to your unseated list.` : 'You can restore it later from the Tables panel.', 'Remove table', () => {
+    change(d => { clearTableSeats(d, tid); if (t.added) { d.added = d.added.filter(a => a.id !== tid); delete d.names[tid]; } else d.removed.push(tid); });
+  });
+}
+
+/* ---------- guest editing & Excel ---------- */
+function guestForm(g) {
+  const isNew = !g; g = g || { id: uid('g'), first: '', last: '', diet: '', age: 'Adult', highchair: false, wheelchair: false, role: '', notes: '' };
+  openModal(`<h2>${isNew ? 'Add guest' : 'Edit guest'}</h2><form id="gf" novalidate>
+    <div class="row"><div class="field"><label for="gFirst">First name</label><input id="gFirst" type="text" value="${esc(g.first)}" required></div>
+      <div class="field"><label for="gLast">Last name</label><input id="gLast" type="text" value="${esc(g.last)}"></div></div>
+    <div class="row"><div class="field"><label for="gDiet">Dietary requirement</label><input id="gDiet" type="text" list="dietList" value="${esc(g.diet)}" placeholder="None"><datalist id="dietList">${DIETS.map(d => `<option value="${d}">`).join('')}</datalist></div>
+      <div class="field"><label for="gAge">Age group</label><select id="gAge">${AGES.map(a => `<option ${g.age === a ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+    <div class="field"><label for="gRole">Role</label><select id="gRole"><option value="">Guest</option>${ROLES.map(r => `<option ${g.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    <label class="chk"><input type="checkbox" id="gHigh" ${g.highchair ? 'checked' : ''}> Needs a highchair (takes one place)</label>
+    <label class="chk"><input type="checkbox" id="gWheel" ${g.wheelchair ? 'checked' : ''}> In a wheelchair – no chair needed (takes one place)</label>
+    <div class="field" style="margin-top:10px"><label for="gNotes">Notes for the venue</label><input id="gNotes" type="text" value="${esc(g.notes)}"></div>
+    <div class="acts">${isNew ? '' : '<button type="button" class="btn danger" id="gDel" style="margin-right:auto">Delete guest</button>'}<button type="button" class="btn ghost" data-close>Cancel</button>
+      ${isNew ? '<button type="button" class="btn ghost" id="gMore">Save & add another</button>' : ''}<button class="btn">Save</button></div></form>`);
+  const read = () => ({ ...g, first: $('#gFirst').value.trim(), last: $('#gLast').value.trim(), diet: $('#gDiet').value.trim(), age: $('#gAge').value, role: $('#gRole').value, highchair: $('#gHigh').checked, wheelchair: $('#gWheel').checked, notes: $('#gNotes').value.trim() });
+  const save = again => {
+    const ng = read(); if (!ng.first && !ng.last) return toast('Add a name');
+    change(d => { const i = d.guests.findIndex(x => x.id === ng.id); if (i > -1) d.guests[i] = ng; else d.guests.push(ng); });
+    closeModal(); if (again) guestForm(); else toast(isNew ? 'Guest added' : 'Guest saved');
+  };
+  $('#gf').onsubmit = e => { e.preventDefault(); save(false); };
+  if (isNew) $('#gMore').onclick = () => save(true);
+  else $('#gDel').onclick = () => { closeModal(); confirmBox(`Delete ${fullName(g)}?`, 'They\u2019ll be removed from the guest list and their seat.', 'Delete', () => change(d => { d.guests = d.guests.filter(x => x.id !== g.id); for (const k in d.seats) if (d.seats[k] === g.id) delete d.seats[k]; })); };
+  setTimeout(() => $('#gFirst') && $('#gFirst').focus(), 30);
+}
+const yes = v => /^(y|yes|true|1|x|\u2713)$/i.test(String(v).trim());
+function normAge(v) { v = String(v).toLowerCase(); return /inf|baby/.test(v) ? 'Infant' : /adol|teen|youth/.test(v) ? 'Adolescent' : /child|kid/.test(v) ? 'Child' : 'Adult'; }
+function normRole(v) {
+  v = String(v).trim(); if (!v) return '';
+  const lc = v.toLowerCase().replace(/[^a-z ]/g, '');
+  const hit = ROLES.find(r => r.toLowerCase() === lc) || Object.entries(ROLE_CODE).find(([, c]) => c.toLowerCase() === lc)?.[0];
+  if (hit) return hit;
+  if (/maid|matron/.test(lc)) return 'Maid of Honour';
+  if (/best ?man/.test(lc)) return 'Best Man';
+  for (const r of ROLES.slice(1, 5)) { const [p, , side] = r.toLowerCase().split(' ').filter(w => w !== 'the'); if (lc.includes(p) && lc.includes(side)) return r; }
+  if (/vip/.test(lc)) return 'VIP';
+  return '';
+}
+async function importExcel(file) {
+  if (!window.XLSX) return toast('The Excel reader didn\u2019t load – check your connection');
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const sh = wb.Sheets['Guests'] || wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sh, { defval: '' });
+    if (!rows.length) return toast('That sheet has no rows');
+    const keys = Object.keys(rows[0]);
+    const col = (...pats) => keys.find(k => pats.some(p => p.test(k.toLowerCase())));
+    const C = { first: col(/first/, /given/), last: col(/last/, /surname/, /family/), name: col(/^name$/, /full ?name/, /guest/), diet: col(/diet/, /allerg/), age: col(/age/), high: col(/high ?chair/), wheel: col(/wheel/), role: col(/role/, /vip/), notes: col(/note/, /comment/) };
+    let added = 0, updated = 0, skipped = 0;
+    change(d => {
+      for (const r of rows) {
+        let first = C.first ? String(r[C.first]).trim() : '', last = C.last ? String(r[C.last]).trim() : '';
+        if (!first && !last && C.name) { const p = String(r[C.name]).trim().split(/\s+/); first = p.shift() || ''; last = p.join(' '); }
+        if (!first && !last) { skipped++; continue; }
+        if (first === 'Example' && last === 'Guest') { skipped++; continue; }
+        const g = { first, last, diet: C.diet ? String(r[C.diet]).trim() : '', age: C.age ? normAge(r[C.age]) : 'Adult', highchair: C.high ? yes(r[C.high]) : false, wheelchair: C.wheel ? yes(r[C.wheel]) : false, role: C.role ? normRole(r[C.role]) : '', notes: C.notes ? String(r[C.notes]).trim() : '' };
+        if (/^none$/i.test(g.diet)) g.diet = '';
+        const ex = d.guests.find(x => x.first.toLowerCase() === first.toLowerCase() && x.last.toLowerCase() === last.toLowerCase());
+        if (ex) { Object.assign(ex, g); updated++; } else { d.guests.push({ id: uid('g'), ...g }); added++; }
+      }
+    });
+    openModal(`<h2>Guest list uploaded</h2><p style="font-size:17px"><b>${added}</b> new guest${added === 1 ? '' : 's'} added${updated ? `, <b>${updated}</b> updated (same name already on your list)` : ''}${skipped ? `, ${skipped} empty row${skipped === 1 ? '' : 's'} skipped` : ''}.</p>
+      <p class="muted">Now drag each guest from the list onto a seat. You can upload the file again later – existing guests are updated, not doubled up.</p><div class="acts"><button class="btn" data-close>Start seating</button></div>`);
+  } catch (e) { toast('We couldn\u2019t read that file. Please use the Excel template.', 4500); }
+}
+
+/* ---------- popovers & modals ---------- */
+function openModal(html, wide) { const m = $('#modal'); m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="${wide ? 'max-width:1000px' : ''}">${html}</div>`; m.classList.remove('hidden'); $$('[data-close]', m).forEach(b => b.onclick = closeModal); }
+function closeModal() { $('#modal').classList.add('hidden'); $('#modal').innerHTML = ''; }
+function confirmBox(title, text, okLabel, ok) {
+  openModal(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="cOk">${esc(okLabel)}</button></div>`);
+  $('#cOk').onclick = () => { closeModal(); ok(); };
+}
+function openPop(html, x, y) {
+  const p = $('#pop'); p.innerHTML = html; p.classList.remove('hidden');
+  const r = p.getBoundingClientRect();
+  p.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 12)) + 'px';
+  p.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y + 12)) + 'px';
+}
+function closePop() { $('#pop').classList.add('hidden'); }
+function guestPop(gid, x, y) {
+  const ev = S.ev, g = ev.data.guests.find(g => g.id === gid); if (!g) return;
+  const key = seatIndex(ev)[gid];
+  openPop(`<h4>${esc(fullName(g))}</h4><div class="muted" style="font-size:13px">${esc(seatLabel(ev, key))}</div>${tagsHtml(g)}${g.notes ? `<p style="margin:6px 0 0;font-size:13px">${esc(g.notes)}</p>` : ''}
+    <div class="acts"><button class="btn small" id="pEdit">Edit</button>${key ? '<button class="btn ghost small" id="pUn">Unseat</button>' : ''}<button class="btn ghost small" id="pX">Close</button></div>`, x, y);
+  $('#pEdit').onclick = () => { closePop(); guestForm(g); };
+  if (key) $('#pUn').onclick = () => { closePop(); unseat(gid); };
+  $('#pX').onclick = closePop;
+}
+function tablePop(tid, x, y) {
+  const ev = S.ev, t = tablesOf(ev).find(t => t.id === tid); if (!t) return;
+  const n = Object.keys(ev.data.seats).filter(k => k.startsWith(tid + ':')).length;
+  openPop(`<h4>${esc(t.name)}</h4><div class="muted" style="font-size:13px">${n}/${t.seats} seated${t.added ? ' \u00b7 added table – drag to move' : ''}${t.note ? '<br>' + esc(t.note) : ''}</div>
+    <div class="field" style="margin-top:10px"><label for="pName">Table name</label><input id="pName" type="text" value="${esc(t.name)}"></div>
+    <div class="acts"><button class="btn small" id="pSave">Rename</button>${n ? '<button class="btn ghost small" id="pClr">Clear seats</button>' : ''}${t.type === 'bridal' ? '' : '<button class="btn danger small" id="pRem">Remove table</button>'}</div>`, x, y);
+  $('#pSave').onclick = () => { const v = $('#pName').value.trim(); closePop(); if (v && v !== t.name) change(d => { d.names[tid] = v; }); };
+  if (n) $('#pClr').onclick = () => { closePop(); change(d => clearTableSeats(d, tid)); };
+  const rb = $('#pRem'); if (rb) rb.onclick = () => { closePop(); removeTable(tid); };
+}
+
+/* ---------- planner events (pointer drag works with mouse, pen and touch) ---------- */
+let D = null;
+function svgPt(e) { const svg = $('#plan'); const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function hiSeat(el) { $$('.seat.hot').forEach(s => s.classList.remove('hot')); if (el) el.classList.add('hot'); }
+function bindPlanner() {
+  const P = $('#planner');
+  $$('[data-v]').forEach(b => b.onclick = () => { S.view = b.dataset.v; syncTool(); if (S.view === 'chart') renderChart(); });
+  $$('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; syncTool(); renderGuests(); });
+  $('#gq').oninput = e => { S.q = e.target.value; renderGuests(); };
+  $('#addG').onclick = () => guestForm();
+  $('#upX').onclick = () => $('#fileX').click();
+  $('#fileX').onchange = e => { const f = e.target.files[0]; if (f) importExcel(f); e.target.value = ''; };
+  $('#zIn').onclick = () => { S.zoom = Math.min(4, S.zoom * 1.3); renderChart(); };
+  $('#zOut').onclick = () => { S.zoom = Math.max(.6, S.zoom / 1.3); renderChart(); };
+  $('#zFit').onclick = () => { S.zoom = 1; renderChart(); };
+  $('#names').onchange = e => { S.showNames = e.target.checked; renderChart(); };
+  $('#undo').onclick = undo;
+  $('#print').onclick = () => { document.body.classList.add('printboth'); try { window.print(); } catch (e) { toast('Printing isn\u2019t available in this preview'); } setTimeout(() => document.body.classList.remove('printboth'), 500); };
+  $('#addT').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addTable(b.dataset.add); };
+  $('#removedT').onclick = e => { const b = e.target.closest('[data-restore]'); if (b) change(d => { d.removed = d.removed.filter(x => x !== b.dataset.restore); }); };
+  $('#glist').onclick = e => {
+    const row = e.target.closest('[data-row]'); if (!row || (D && D.moved)) return;
+    S.sel = S.sel === row.dataset.g ? null : row.dataset.g; renderGuests(); renderChart();
+    if (S.sel && innerWidth < 860) $('#mainP').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('#glist').ondblclick = e => { const row = e.target.closest('[data-row]'); if (row) guestForm(S.ev.data.guests.find(g => g.id === row.dataset.g)); };
+  P.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    const seat = e.target.closest('[data-seat]'), tb = e.target.closest('[data-t]'), row = e.target.closest('[data-row]');
+    if (row && e.pointerType === 'touch') return; // touch: tap to select, list scrolls normally
+    if (row || (seat && seat.dataset.g)) D = { kind: 'guest', gid: (row || seat).dataset.g, from: seat && seat.dataset.seat, x: e.clientX, y: e.clientY, moved: false, row: !!row };
+    else if (seat) D = { kind: 'seat', key: seat.dataset.seat, x: e.clientX, y: e.clientY, moved: false };
+    else if (tb) { const t = tablesOf(S.ev).find(t => t.id === tb.dataset.t); D = { kind: 'table', tid: t.id, added: t.added, x: e.clientX, y: e.clientY, moved: false, p0: svgPt(e), ox: t.x, oy: t.y, el: tb }; }
+    else return;
+    if (D.kind !== 'guest' || !D.row) e.preventDefault();
+  });
+  window.onpointermove = e => {
+    if (!D) return;
+    if (!D.moved && Math.hypot(e.clientX - D.x, e.clientY - D.y) < 6) return;
+    if (D.kind === 'guest') {
+      if (!D.moved) { const g = S.ev.data.guests.find(g => g.id === D.gid); const gh = $('#ghost'); gh.textContent = fullName(g); gh.classList.remove('hidden'); closePop(); }
+      D.moved = true;
+      const gh = $('#ghost'); gh.style.left = e.clientX + 'px'; gh.style.top = e.clientY + 'px';
+      const el = document.elementFromPoint(e.clientX, e.clientY); hiSeat(el && el.closest('[data-seat]'));
+    } else if (D.kind === 'table' && D.added) {
+      D.moved = true; const p = svgPt(e);
+      D.nx = Math.max(0, Math.min(720 - 20, D.ox + p.x - D.p0.x)); D.ny = Math.max(0, Math.min(540 - 20, D.oy + p.y - D.p0.y));
+      const dx = D.nx - D.ox, dy = D.ny - D.oy;
+      D.el.setAttribute('transform', `translate(${dx} ${dy})`);
+      $$(`[data-seat^="${D.tid}:"]`).forEach(s => s.setAttribute('transform', `translate(${dx} ${dy})`));
+    } else D.moved = true;
+  };
+  window.onpointercancel = () => { D = null; $('#ghost').classList.add('hidden'); hiSeat(null); };
+  window.onpointerup = e => {
+    if (!D) return;
+    const d = D; setTimeout(() => { if (D === d) D = null; }, 0);
+    $('#ghost').classList.add('hidden'); hiSeat(null);
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    if (d.kind === 'guest' && d.moved) {
+      const seat = under && under.closest('[data-seat]');
+      if (seat) assign(d.gid, seat.dataset.seat);
+      else if (d.from && under && under.closest('#side')) unseat(d.gid);
+      return;
+    }
+    if (d.kind === 'table' && d.moved && d.added) { change(x => { const a = x.added.find(a => a.id === d.tid); a.x = Math.round(d.nx); a.y = Math.round(d.ny); }); return; }
+    if (d.moved || d.row) return;
+    if (d.kind === 'guest') { if (S.sel && S.sel !== d.gid) { const g = S.sel; S.sel = null; assign(g, d.from); } else guestPop(d.gid, e.clientX, e.clientY); }
+    else if (d.kind === 'seat') { if (S.sel) { const g = S.sel; S.sel = null; assign(g, d.key); } else toast('Drag a guest here, or tap a guest in the list and then this seat'); }
+    else if (d.kind === 'table') tablePop(d.tid, e.clientX, e.clientY);
+  };
+}
+document.addEventListener('pointerdown', e => { if (!$('#pop').classList.contains('hidden') && !e.target.closest('#pop')) closePop(); }, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closePop(); closeModal(); if (S.sel) { S.sel = null; if ($('#glist')) { renderGuests(); renderChart(); } } }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && $('#planner') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
+});
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+$('#signOut').onclick = async () => { await store.signOut(); S.ev = null; location.hash = ''; route(); };
+window.addEventListener('hashchange', route);
+let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('#plan')) renderChart(); }, 150); });
+
+/* ---------- sample data (demo only) ---------- */
+function sampleEvent() {
+  const raw = `Kelly,Tilse,,Adult,,,Couple|Sam,Rowe,,Adult,,,Couple|Jess,Tilse,,Adult,,,Maid of Honour|Liam,Carter,,Adult,,,Best Man|Anne,Tilse,Gluten free,Adult,,,Mother of the Bride|Graham,Tilse,,Adult,,,Father of the Bride|Margaret,Rowe,,Adult,,,Mother of the Groom|Peter,Rowe,,Adult,,,Father of the Groom|Nana,Joyce,Dairy free,Adult,,yes,VIP|Grandad,Bill,,Adult,,,VIP|Chloe,Nguyen,Vegetarian,Adult|Daniel,Nguyen,,Adult|Mia,Nguyen,,Infant,yes|Ethan,Nguyen,,Child|Sophie,Martin,Vegan,Adult|Josh,Martin,,Adult|Ruby,Martin,,Adolescent|Olivia,Brown,Coeliac,Adult|Tom,Brown,,Adult|Hannah,Walsh,,Adult|Ben,Walsh,Nut allergy,Adult|Emily,Clarke,,Adult|Jack,Clarke,,Adult|Zoe,Patel,Halal,Adult|Arjun,Patel,Halal,Adult|Grace,Kelly,,Adult|Noah,Kelly,,Adult|Isla,Fraser,Pescatarian,Adult|Lachlan,Fraser,,Adult|Amelia,Stone,,Adult|Harry,Stone,,Adult|Lucy,Evans,,Adult|Oscar,Evans,,Child|Ella,Reid,Vegetarian,Adult|Sean,Reid,,Adult|Kate,Murphy,,Adult|Ryan,Murphy,Seafood allergy,Adult|Leah,Wood,,Adult|Matt,Wood,,Adult|Sarah,Hughes,,Adult`;
+  const guests = raw.split('|').map((r, i) => { const [first, last, diet, age, hc, wc, role] = r.split(','); return { id: 'sg' + i, first, last, diet: diet || '', age: age || 'Adult', highchair: !!hc, wheelchair: !!wc, role: role || '', notes: '' }; });
+  const seats = {};
+  // bridal table t0 (14 seats): couple + wedding party in the middle
+  [[2, 'sg9'], [3, 'sg4'], [4, 'sg5'], [5, 'sg2'], [6, 'sg0'], [7, 'sg1'], [8, 'sg3'], [9, 'sg6'], [10, 'sg7']].forEach(([i, g]) => seats['t0:' + i] = g);
+  ['sg8', 'sg10', 'sg11', 'sg12', 'sg13', 'sg14', 'sg15', 'sg16'].forEach((g, i) => seats['t1:' + i] = g);
+  ['sg17', 'sg18', 'sg19', 'sg20', 'sg21', 'sg22', 'sg23', 'sg24', 'sg25', 'sg26'].forEach((g, i) => seats['t10:' + i] = g);
+  ['sg27', 'sg28', 'sg29', 'sg30'].forEach((g, i) => seats['t3:' + i] = g);
+  return { id: 'sample', coupleNames: 'Kelly & Sam', email: 'kelly@example.com', code: 'TIFF26', date: '2027-03-20', layoutId: 'L26', data: { removed: [], added: [], names: {}, guests, seats } };
+}
+
+/* ---------- start ---------- */
+async function start() {
+  try {
+    const r = await fetch('layouts.json'); S.layouts = await r.json();
+    S.layouts.forEach(l => { prepLayout(l); S.byId[l.id] = l; });
+  } catch (e) { $('#view').innerHTML = '<p style="padding:40px">The floor plans could not be loaded. Please refresh the page.</p>'; return; }
+  route();
+}
+start();
+}

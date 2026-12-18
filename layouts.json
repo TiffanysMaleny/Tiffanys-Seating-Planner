@@ -1,0 +1,3793 @@
+[
+{
+"id": "L05",
+"page": 5,
+"section": "No bridal table",
+"style": "Round tables",
+"maxGuests": 60,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 549.3,
+"y": 35.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t0"
+},
+{
+"x": 268.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 408.8,
+"y": 156.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 549.3,
+"y": 155.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 267.8,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 408.5,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 60"
+},
+{
+"id": "L06",
+"page": 6,
+"section": "No bridal table",
+"style": "Round tables",
+"maxGuests": 50,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 549.3,
+"y": 35.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t0"
+},
+{
+"x": 268.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 408.3,
+"y": 102.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 549.3,
+"y": 155.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 267.8,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 50"
+},
+{
+"id": "L07",
+"page": 7,
+"section": "No bridal table",
+"style": "Round tables",
+"maxGuests": 40,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 573.8,
+"y": 100.8,
+"w": 92.7,
+"h": 91.0,
+"type": "round",
+"seats": 10,
+"id": "t0"
+},
+{
+"x": 335.9,
+"y": 101.4,
+"w": 92.7,
+"h": 91.0,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 454.6,
+"y": 161.5,
+"w": 92.7,
+"h": 91.0,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 445.2,
+"y": 36.3,
+"w": 92.7,
+"h": 91.0,
+"type": "round",
+"seats": 10,
+"id": "t3"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 40"
+},
+{
+"id": "L08",
+"page": 8,
+"section": "No bridal table",
+"style": "Round tables",
+"maxGuests": 40,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 503.4,
+"y": 32.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t0"
+},
+{
+"x": 349.7,
+"y": 152.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 505.3,
+"y": 153.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 350.5,
+"y": 35.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 40"
+},
+{
+"id": "L09",
+"page": 9,
+"section": "No bridal table",
+"style": "Round tables",
+"maxGuests": 120,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 549.3,
+"y": 35.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t0"
+},
+{
+"x": 268.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 408.8,
+"y": 156.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 549.3,
+"y": 155.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 267.8,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 408.5,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 568.5,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 365.8,
+"y": 421.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 448.6,
+"y": 321.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 282.2,
+"y": 291.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+},
+{
+"x": 598.9,
+"y": 292.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t10"
+},
+{
+"x": 172.9,
+"y": 415.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t11"
+}
+],
+"notes": [
+"Buffet/grazing option \u2013 max 3 tables on back deck"
+],
+"name": "No bridal table \u00b7 Round tables \u00b7 Max 120"
+},
+{
+"id": "L10",
+"page": 10,
+"section": "No bridal table",
+"style": "Long tables",
+"maxGuests": 80,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 231.7,
+"y": 47.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t0"
+},
+{
+"x": 346.8,
+"y": 47.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 462.0,
+"y": 47.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 570.0,
+"y": 47.2,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 80"
+},
+{
+"id": "L11",
+"page": 11,
+"section": "No bridal table",
+"style": "Long tables",
+"maxGuests": 140,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 231.7,
+"y": 49.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t0"
+},
+{
+"x": 378.6,
+"y": 49.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 515.8,
+"y": 49.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 237.0,
+"y": 314.7,
+"w": 69.2,
+"h": 193.1,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+},
+{
+"x": 375.1,
+"y": 319.8,
+"w": 69.2,
+"h": 188.0,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t4"
+},
+{
+"x": 515.8,
+"y": 320.4,
+"w": 69.2,
+"h": 187.4,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t5"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 140"
+},
+{
+"id": "L12",
+"page": 12,
+"section": "No bridal table",
+"style": "Long tables",
+"maxGuests": 120,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 232.5,
+"y": 49.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t0"
+},
+{
+"x": 333.8,
+"y": 49.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 441.4,
+"y": 49.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 258.6,
+"y": 314.7,
+"w": 69.2,
+"h": 193.1,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+},
+{
+"x": 382.3,
+"y": 319.8,
+"w": 69.2,
+"h": 188.0,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t4"
+},
+{
+"x": 504.6,
+"y": 320.4,
+"w": 69.2,
+"h": 187.4,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t5"
+},
+{
+"x": 548.0,
+"y": 50.2,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t6"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 120"
+},
+{
+"id": "L13",
+"page": 13,
+"section": "No bridal table",
+"style": "Long tables",
+"maxGuests": 102,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 195.5,
+"y": 44.7,
+"w": 473.0,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 17,
+"bottom": 17
+},
+"seats": 34,
+"id": "t0"
+},
+{
+"x": 195.9,
+"y": 113.9,
+"w": 472.6,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 17,
+"bottom": 17
+},
+"seats": 34,
+"id": "t1"
+},
+{
+"x": 195.5,
+"y": 185.6,
+"w": 472.6,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 17,
+"bottom": 17
+},
+"seats": 34,
+"id": "t2"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Max 15 pax per side for feasting",
+"Lounge suite location (if applicable)"
+],
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 102"
+},
+{
+"id": "L14",
+"page": 14,
+"section": "No bridal table",
+"style": "Long tables",
+"maxGuests": 92,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 141.7,
+"y": 338.5,
+"w": 539.8,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 23,
+"bottom": 23
+},
+"seats": 46,
+"id": "t0"
+},
+{
+"x": 143.3,
+"y": 431.3,
+"w": 539.3,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 23,
+"bottom": 23
+},
+"seats": 46,
+"id": "t1"
+}
+],
+"notes": [
+"Buffet/Grazing Table Inside (if applicable)"
+],
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 92"
+},
+{
+"id": "L15",
+"page": 15,
+"section": "No bridal table",
+"style": "Long tables",
+"maxGuests": 46,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 142.9,
+"y": 376.4,
+"w": 539.8,
+"h": 65.7,
+"type": "long",
+"sides": {
+"top": 23,
+"bottom": 23
+},
+"seats": 46,
+"id": "t0"
+}
+],
+"notes": [
+"Buffet/Grazing Table Inside (if applicable)"
+],
+"name": "No bridal table \u00b7 Long tables \u00b7 Max 46"
+},
+{
+"id": "L17",
+"page": 17,
+"section": "Bridal table \u2013 middle",
+"style": "Round tables",
+"maxGuests": 90,
+"plusBridal": true,
+"bridalSeats": 6,
+"tables": [
+{
+"x": 442.4,
+"y": 53.9,
+"w": 36.5,
+"h": 184.6,
+"type": "bridal",
+"seats": 6,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 534.0,
+"y": 41.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 83.5,
+"y": 380.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 299.4,
+"y": 160.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 538.8,
+"y": 162.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 299.4,
+"y": 44.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 568.5,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 347.4,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 451.0,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 234.3,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+}
+],
+"notes": [
+"No room for buffet table set up"
+],
+"name": "Bridal table \u2013 middle \u00b7 Round tables \u00b7 Max 90 + bridal"
+},
+{
+"id": "L18",
+"page": 18,
+"section": "Bridal table \u2013 middle",
+"style": "Round tables",
+"maxGuests": 90,
+"plusBridal": true,
+"bridalSeats": 6,
+"tables": [
+{
+"x": 393.6,
+"y": 133.2,
+"w": 184.6,
+"h": 36.5,
+"type": "bridal",
+"seats": 6,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 577.1,
+"y": 31.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 83.5,
+"y": 380.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 299.4,
+"y": 160.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 587.8,
+"y": 165.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 299.4,
+"y": 44.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 568.5,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 347.4,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 451.0,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 234.3,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+}
+],
+"notes": [
+"No room for buffet table set up"
+],
+"name": "Bridal table \u2013 middle \u00b7 Round tables \u00b7 Max 90 + bridal"
+},
+{
+"id": "L20",
+"page": 20,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 40,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 561.5,
+"y": 82.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 241.5,
+"y": 156.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 464.4,
+"y": 157.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 336.6,
+"y": 80.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 40 + bridal"
+},
+{
+"id": "L21",
+"page": 21,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 40,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 557.5,
+"y": 82.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 332.0,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 464.4,
+"y": 157.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 237.2,
+"y": 84.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 40 + bridal"
+},
+{
+"id": "L22",
+"page": 22,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 70,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 557.5,
+"y": 82.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 332.0,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 464.4,
+"y": 157.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 237.2,
+"y": 84.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 377.4,
+"y": 395.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 243.8,
+"y": 312.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 502.6,
+"y": 303.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal"
+},
+{
+"id": "L23",
+"page": 23,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 50,
+"plusBridal": true,
+"bridalSeats": 6,
+"tables": [
+{
+"x": 313.8,
+"y": 36.9,
+"w": 252.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 6,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 492.9,
+"y": 79.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 207.3,
+"y": 156.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"note": "Will need to be packed up for dancing",
+"id": "t2"
+},
+{
+"x": 395.8,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 597.5,
+"y": 157.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 298.9,
+"y": 80.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 50 + bridal"
+},
+{
+"id": "L24",
+"page": 24,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 90,
+"plusBridal": true,
+"bridalSeats": 6,
+"tables": [
+{
+"x": 333.5,
+"y": 36.9,
+"w": 208.5,
+"h": 36.5,
+"type": "bridal",
+"seats": 6,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 491.5,
+"y": 80.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 83.5,
+"y": 380.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 395.8,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 597.5,
+"y": 157.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 298.9,
+"y": 80.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 568.5,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 347.4,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 451.0,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 234.3,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+}
+],
+"notes": [
+"No room for buffet table set up"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 90 + bridal"
+},
+{
+"id": "L25",
+"page": 25,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 70,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 463.5,
+"y": 82.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 205.8,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 578.8,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 315.4,
+"y": 79.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 389.4,
+"y": 401.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 518.1,
+"y": 320.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 249.5,
+"y": 322.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+}
+],
+"notes": [
+"Buffet/grazing option \u2013 max 3 tables on back deck"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal"
+},
+{
+"id": "L26",
+"page": 26,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 100,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 479.6,
+"y": 78.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 578.8,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 390.6,
+"y": 158.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 88.3,
+"y": 406.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 201.3,
+"y": 300.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 301.1,
+"y": 409.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 400.8,
+"y": 302.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 505.0,
+"y": 413.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 593.4,
+"y": 294.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+},
+{
+"x": 289.2,
+"y": 81.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t10"
+}
+],
+"notes": [
+"No table for grazing and buffet"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 100 + bridal"
+},
+{
+"id": "L27",
+"page": 27,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 80,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 463.5,
+"y": 82.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 212.6,
+"y": 156.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 578.8,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 315.4,
+"y": 79.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 568.5,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 347.4,
+"y": 420.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 451.0,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 234.3,
+"y": 323.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+}
+],
+"notes": [
+"Buffet/grazing option \u2013 max 3 tables on back deck"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 80 + bridal"
+},
+{
+"id": "L28",
+"page": 28,
+"section": "Bridal table \u2013 sash window",
+"style": "Round tables",
+"maxGuests": 70,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 36.9,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 463.5,
+"y": 82.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 205.8,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 578.8,
+"y": 160.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 315.4,
+"y": 79.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 322.2,
+"y": 394.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 578.8,
+"y": 309.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 207.6,
+"y": 304.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 467.9,
+"y": 399.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+}
+],
+"notes": [
+"Buffet/grazing option \u2013 max 3 tables on back deck"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round tables \u00b7 Max 70 + bridal"
+},
+{
+"id": "L29",
+"page": 29,
+"section": "Bridal table \u2013 sash window",
+"style": "Round + long tables",
+"maxGuests": 110,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 243.8,
+"y": 41.1,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t0"
+},
+{
+"x": 275.9,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 414.3,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 551.3,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+},
+{
+"x": 492.9,
+"y": 84.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 203.8,
+"y": 160.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"note": "Will need to be packed up for dancing",
+"id": "t5"
+},
+{
+"x": 395.8,
+"y": 159.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 597.5,
+"y": 161.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 298.9,
+"y": 84.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round + long tables \u00b7 Max 110 + bridal"
+},
+{
+"id": "L30",
+"page": 30,
+"section": "Bridal table \u2013 sash window",
+"style": "Long tables",
+"maxGuests": 124,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 233.2,
+"y": 90.8,
+"w": 69.2,
+"h": 157.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t0"
+},
+{
+"x": 329.4,
+"y": 90.8,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t1"
+},
+{
+"x": 432.9,
+"y": 91.6,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t2"
+},
+{
+"x": 547.3,
+"y": 90.2,
+"w": 69.2,
+"h": 157.7,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t3"
+},
+{
+"x": 227.0,
+"y": 41.0,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t4"
+},
+{
+"x": 275.9,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t5"
+},
+{
+"x": 403.1,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t6"
+},
+{
+"x": 528.4,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t7"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 124 + bridal"
+},
+{
+"id": "L31",
+"page": 31,
+"section": "Bridal table \u2013 sash window",
+"style": "Round + long tables",
+"maxGuests": 94,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 231.7,
+"y": 94.7,
+"w": 69.2,
+"h": 157.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t0"
+},
+{
+"x": 346.8,
+"y": 94.2,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t1"
+},
+{
+"x": 462.0,
+"y": 93.8,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t2"
+},
+{
+"x": 570.0,
+"y": 94.2,
+"w": 69.2,
+"h": 157.7,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t3"
+},
+{
+"x": 243.2,
+"y": 42.5,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t4"
+},
+{
+"x": 523.0,
+"y": 342.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 242.4,
+"y": 339.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 382.2,
+"y": 342.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Round + long tables \u00b7 Max 94 + bridal"
+},
+{
+"id": "L32",
+"page": 32,
+"section": "Bridal table \u2013 sash window",
+"style": "Long tables",
+"maxGuests": 64,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 231.7,
+"y": 91.8,
+"w": 69.2,
+"h": 157.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t0"
+},
+{
+"x": 346.8,
+"y": 91.3,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t1"
+},
+{
+"x": 462.0,
+"y": 90.8,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t2"
+},
+{
+"x": 570.0,
+"y": 91.3,
+"w": 69.2,
+"h": 157.7,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t3"
+},
+{
+"x": 243.2,
+"y": 39.5,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t4"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 64 + bridal"
+},
+{
+"id": "L33",
+"page": 33,
+"section": "Bridal table \u2013 sash window",
+"style": "Long tables",
+"maxGuests": 96,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 229.7,
+"y": 109.1,
+"w": 69.2,
+"h": 140.3,
+"type": "long",
+"sides": {
+"left": 6,
+"right": 6
+},
+"seats": 12,
+"id": "t0"
+},
+{
+"x": 373.9,
+"y": 107.7,
+"w": 69.2,
+"h": 141.7,
+"type": "long",
+"sides": {
+"left": 6,
+"right": 6
+},
+"seats": 12,
+"id": "t1"
+},
+{
+"x": 524.3,
+"y": 107.8,
+"w": 69.2,
+"h": 146.9,
+"type": "long",
+"sides": {
+"left": 6,
+"right": 6
+},
+"seats": 12,
+"id": "t2"
+},
+{
+"x": 210.9,
+"y": 43.2,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t3"
+},
+{
+"x": 229.1,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t4"
+},
+{
+"x": 367.9,
+"y": 339.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t5"
+},
+{
+"x": 505.3,
+"y": 338.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t6"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 96 + bridal"
+},
+{
+"id": "L34",
+"page": 34,
+"section": "Bridal table \u2013 sash window",
+"style": "Long tables",
+"maxGuests": 32,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 305.8,
+"y": 90.2,
+"w": 69.2,
+"h": 157.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t0"
+},
+{
+"x": 507.4,
+"y": 89.7,
+"w": 69.2,
+"h": 158.3,
+"type": "long",
+"sides": {
+"left": 8,
+"right": 8
+},
+"seats": 16,
+"id": "t1"
+},
+{
+"x": 243.2,
+"y": 41.0,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 14,
+"side": "top",
+"id": "t2"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 sash window \u00b7 Long tables \u00b7 Max 32 + bridal"
+},
+{
+"id": "L36",
+"page": 36,
+"section": "Bridal table \u2013 fireplace",
+"style": "Long tables",
+"maxGuests": 36,
+"plusBridal": true,
+"bridalSeats": 14,
+"tables": [
+{
+"x": 361.6,
+"y": 163.5,
+"w": 157.3,
+"h": 69.2,
+"type": "long",
+"sides": {
+"top": 9,
+"bottom": 9
+},
+"seats": 18,
+"id": "t0"
+},
+{
+"x": 359.0,
+"y": 56.5,
+"w": 158.3,
+"h": 69.2,
+"type": "long",
+"sides": {
+"top": 9,
+"bottom": 9
+},
+"seats": 18,
+"id": "t1"
+},
+{
+"x": 600.0,
+"y": 51.1,
+"w": 34.5,
+"h": 186.1,
+"type": "bridal",
+"seats": 14,
+"side": "right",
+"id": "t2"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 36 + bridal"
+},
+{
+"id": "L37",
+"page": 37,
+"section": "Bridal table \u2013 fireplace",
+"style": "Round tables",
+"maxGuests": 50,
+"plusBridal": true,
+"bridalSeats": 10,
+"tables": [
+{
+"x": 616.4,
+"y": 34.5,
+"w": 42.8,
+"h": 225.2,
+"type": "bridal",
+"seats": 10,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 369.0,
+"y": 98.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 247.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 490.8,
+"y": 156.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 246.7,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 490.6,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Round tables \u00b7 Max 50 + bridal"
+},
+{
+"id": "L38",
+"page": 38,
+"section": "Bridal table \u2013 fireplace",
+"style": "Round tables",
+"maxGuests": 40,
+"plusBridal": true,
+"bridalSeats": 10,
+"tables": [
+{
+"x": 616.4,
+"y": 34.5,
+"w": 42.8,
+"h": 225.2,
+"type": "bridal",
+"seats": 10,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 304.7,
+"y": 158.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 461.3,
+"y": 159.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 305.2,
+"y": 40.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 461.0,
+"y": 38.1,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Round tables \u00b7 Max 40 + bridal"
+},
+{
+"id": "L39",
+"page": 39,
+"section": "Bridal table \u2013 fireplace",
+"style": "Long tables",
+"maxGuests": 78,
+"plusBridal": true,
+"bridalSeats": 10,
+"tables": [
+{
+"x": 616.4,
+"y": 41.7,
+"w": 42.8,
+"h": 210.8,
+"type": "bridal",
+"seats": 10,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 195.5,
+"y": 47.7,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 13,
+"bottom": 13
+},
+"seats": 26,
+"id": "t1"
+},
+{
+"x": 195.9,
+"y": 116.8,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 13,
+"bottom": 13
+},
+"seats": 26,
+"id": "t2"
+},
+{
+"x": 195.5,
+"y": 185.6,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 13,
+"bottom": 13
+},
+"seats": 26,
+"id": "t3"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 78 + bridal"
+},
+{
+"id": "L40",
+"page": 40,
+"section": "Bridal table \u2013 fireplace",
+"style": "Long tables",
+"maxGuests": 52,
+"plusBridal": true,
+"bridalSeats": 10,
+"tables": [
+{
+"x": 616.4,
+"y": 40.3,
+"w": 42.8,
+"h": 216.3,
+"type": "bridal",
+"seats": 10,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 194.8,
+"y": 64.3,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 13,
+"bottom": 13
+},
+"seats": 26,
+"id": "t1"
+},
+{
+"x": 194.7,
+"y": 182.9,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 13,
+"bottom": 13
+},
+"seats": 26,
+"id": "t2"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 52 + bridal"
+},
+{
+"id": "L41",
+"page": 41,
+"section": "Bridal table \u2013 fireplace",
+"style": "Double-width long table",
+"maxGuests": 24,
+"plusBridal": true,
+"bridalSeats": 10,
+"tables": [
+{
+"x": 616.4,
+"y": 40.3,
+"w": 42.8,
+"h": 216.3,
+"type": "bridal",
+"seats": 10,
+"side": "right",
+"id": "t0"
+},
+{
+"type": "long",
+"x": 197.4,
+"y": 105.3,
+"w": 397.5,
+"h": 103.1,
+"sides": {
+"top": 12,
+"bottom": 12
+},
+"seats": 24,
+"double": true,
+"id": "t1"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Extra charge for tables and linen with this layout",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Double-width long table \u00b7 Max 24 + bridal"
+},
+{
+"id": "L42",
+"page": 42,
+"section": "Bridal table \u2013 fireplace",
+"style": "Long tables",
+"maxGuests": 58,
+"plusBridal": true,
+"bridalSeats": 8,
+"tables": [
+{
+"x": 633.1,
+"y": 50.0,
+"w": 39.9,
+"h": 185.1,
+"type": "bridal",
+"seats": 8,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 234.7,
+"y": 50.7,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 13,
+"bottom": 12
+},
+"seats": 25,
+"id": "t1"
+},
+{
+"x": 234.7,
+"y": 183.0,
+"w": 397.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 12,
+"bottom": 13
+},
+"seats": 25,
+"id": "t2"
+}
+],
+"notes": [
+"Buffet/Grazing Table On Back Deck (if applicable)",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 fireplace \u00b7 Long tables \u00b7 Max 58 + bridal"
+},
+{
+"id": "L44",
+"page": 44,
+"section": "Bridal table \u2013 back deck",
+"style": "Round tables",
+"maxGuests": 30,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 186.4,
+"y": 461.8,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 468.1,
+"y": 337.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 187.5,
+"y": 334.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 327.4,
+"y": 337.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+}
+],
+"notes": [
+"CANNOT HAVE BUFFET/GRAZING BOARD TABLE"
+],
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 30 + bridal"
+},
+{
+"id": "L45",
+"page": 45,
+"section": "Bridal table \u2013 back deck",
+"style": "Round tables",
+"maxGuests": 40,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 194.5,
+"y": 453.0,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 436.6,
+"y": 296.3,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 103.9,
+"y": 354.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 265.4,
+"y": 295.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 588.2,
+"y": 357.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 40 + bridal"
+},
+{
+"id": "L46",
+"page": 46,
+"section": "Bridal table \u2013 back deck",
+"style": "Round tables",
+"maxGuests": 90,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 225.2,
+"y": 460.4,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 513.3,
+"y": 35.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 232.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 372.8,
+"y": 156.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 513.3,
+"y": 155.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 231.8,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 372.5,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 513.3,
+"y": 342.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 232.7,
+"y": 339.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 372.5,
+"y": 342.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 90 + bridal"
+},
+{
+"id": "L47",
+"page": 47,
+"section": "Bridal table \u2013 back deck",
+"style": "Round tables",
+"maxGuests": 100,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 225.2,
+"y": 460.4,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 513.3,
+"y": 35.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 232.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 372.8,
+"y": 156.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 513.3,
+"y": 155.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 231.8,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 372.5,
+"y": 35.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 468.6,
+"y": 292.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 149.7,
+"y": 352.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 295.7,
+"y": 293.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+},
+{
+"x": 615.9,
+"y": 356.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t10"
+}
+],
+"notes": [
+"CANNOT HAVE BUFFET/GRAZING BOARD TABLE"
+],
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 100 + bridal"
+},
+{
+"id": "L48",
+"page": 48,
+"section": "Bridal table \u2013 back deck",
+"style": "Round + long tables",
+"maxGuests": 90,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 289.0,
+"y": 340.5,
+"w": 69.2,
+"h": 114.6,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t0"
+},
+{
+"x": 427.4,
+"y": 340.5,
+"w": 69.2,
+"h": 114.4,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 564.3,
+"y": 340.5,
+"w": 69.2,
+"h": 114.2,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 268.9,
+"y": 484.8,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t3"
+},
+{
+"x": 549.3,
+"y": 42.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 268.2,
+"y": 155.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 408.8,
+"y": 156.0,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 549.3,
+"y": 155.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+},
+{
+"x": 267.8,
+"y": 42.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t8"
+},
+{
+"x": 408.5,
+"y": 42.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t9"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Round + long tables \u00b7 Max 90 + bridal"
+},
+{
+"id": "L49",
+"page": 49,
+"section": "Bridal table \u2013 back deck",
+"style": "Round + long tables",
+"maxGuests": 110,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 230.1,
+"y": 460.4,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 231.7,
+"y": 47.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 346.8,
+"y": 47.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 462.0,
+"y": 47.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+},
+{
+"x": 570.0,
+"y": 47.2,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t4"
+},
+{
+"x": 518.2,
+"y": 342.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 237.6,
+"y": 339.2,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 377.4,
+"y": 334.5,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t7"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Round + long tables \u00b7 Max 110 + bridal"
+},
+{
+"id": "L50",
+"page": 50,
+"section": "Bridal table \u2013 back deck",
+"style": "Long tables",
+"maxGuests": 110,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 226.1,
+"y": 460.4,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 231.7,
+"y": 47.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 346.8,
+"y": 47.8,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 462.0,
+"y": 47.3,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+},
+{
+"x": 570.0,
+"y": 47.2,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t4"
+},
+{
+"x": 286.6,
+"y": 332.2,
+"w": 69.2,
+"h": 114.6,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 398.9,
+"y": 332.0,
+"w": 69.2,
+"h": 114.4,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 510.8,
+"y": 332.2,
+"w": 69.2,
+"h": 114.2,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t7"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 110 + bridal"
+},
+{
+"id": "L51",
+"page": 51,
+"section": "Bridal table \u2013 back deck",
+"style": "Long tables",
+"maxGuests": 100,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 226.1,
+"y": 460.4,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 269.1,
+"y": 47.9,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t1"
+},
+{
+"x": 384.3,
+"y": 48.4,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t2"
+},
+{
+"x": 499.4,
+"y": 47.9,
+"w": 69.2,
+"h": 196.3,
+"type": "long",
+"sides": {
+"left": 10,
+"right": 10
+},
+"seats": 20,
+"id": "t3"
+},
+{
+"x": 238.4,
+"y": 332.4,
+"w": 69.2,
+"h": 114.6,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 330.8,
+"y": 332.0,
+"w": 69.2,
+"h": 114.4,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 518.4,
+"y": 332.2,
+"w": 69.2,
+"h": 114.2,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t6"
+},
+{
+"x": 423.3,
+"y": 332.0,
+"w": 69.2,
+"h": 114.4,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t7"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 100 + bridal"
+},
+{
+"id": "L52",
+"page": 52,
+"section": "Bridal table \u2013 back deck",
+"style": "Long tables",
+"maxGuests": 40,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 186.4,
+"y": 461.8,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 286.6,
+"y": 332.2,
+"w": 69.2,
+"h": 114.6,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 398.9,
+"y": 332.0,
+"w": 69.2,
+"h": 114.4,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 510.8,
+"y": 332.2,
+"w": 69.2,
+"h": 114.2,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 182.1,
+"y": 332.0,
+"w": 69.2,
+"h": 114.4,
+"type": "long",
+"sides": {
+"left": 5,
+"right": 5
+},
+"seats": 10,
+"id": "t4"
+}
+],
+"notes": [],
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 40 + bridal"
+},
+{
+"id": "L53",
+"page": 53,
+"section": "Bridal table \u2013 back deck",
+"style": "Long tables",
+"maxGuests": 40,
+"plusBridal": true,
+"bridalSeats": 18,
+"tables": [
+{
+"x": 210.3,
+"y": 456.8,
+"w": 393.7,
+"h": 36.5,
+"type": "bridal",
+"seats": 18,
+"side": "bottom",
+"id": "t0"
+},
+{
+"x": 260.3,
+"y": 296.6,
+"w": 69.2,
+"h": 138.1,
+"type": "long",
+"sides": {
+"left": 6,
+"right": 6
+},
+"seats": 12,
+"id": "t1"
+},
+{
+"x": 372.5,
+"y": 296.5,
+"w": 69.2,
+"h": 137.8,
+"type": "long",
+"sides": {
+"left": 6,
+"right": 6
+},
+"seats": 12,
+"id": "t2"
+},
+{
+"x": 484.5,
+"y": 296.7,
+"w": 69.2,
+"h": 137.5,
+"type": "long",
+"sides": {
+"left": 6,
+"right": 6
+},
+"seats": 12,
+"id": "t3"
+}
+],
+"notes": [
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 back deck \u00b7 Long tables \u00b7 Max 40 + bridal"
+},
+{
+"id": "L54",
+"page": 54,
+"section": "Bridal table \u2013 back deck",
+"style": "Double-width long table",
+"maxGuests": 46,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 174.6,
+"y": 349.6,
+"w": 432.0,
+"h": 113.8,
+"type": "long",
+"sides": {
+"top": 23,
+"bottom": 23
+},
+"double": true,
+"seats": 46,
+"id": "t0"
+}
+],
+"notes": [
+"Extra charge for tables and linen with this layout",
+"Lounge suite location (if applicable)"
+],
+"name": "Bridal table \u2013 back deck \u00b7 Double-width long table \u00b7 Max 46"
+},
+{
+"id": "L55",
+"page": 55,
+"section": "Bridal table \u2013 back deck",
+"style": "Round tables",
+"maxGuests": 50,
+"plusBridal": true,
+"bridalSeats": 10,
+"tables": [
+{
+"x": 642.4,
+"y": 327.9,
+"w": 53.4,
+"h": 186.2,
+"type": "bridal",
+"seats": 10,
+"side": "right",
+"id": "t0"
+},
+{
+"x": 52.9,
+"y": 440.4,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t1"
+},
+{
+"x": 432.7,
+"y": 428.9,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t2"
+},
+{
+"x": 152.9,
+"y": 303.7,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t3"
+},
+{
+"x": 502.6,
+"y": 291.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t4"
+},
+{
+"x": 247.7,
+"y": 419.8,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t5"
+},
+{
+"x": 320.0,
+"y": 290.6,
+"w": 99.2,
+"h": 97.2,
+"type": "round",
+"seats": 10,
+"id": "t6"
+}
+],
+"notes": [
+"More space in reception hall for this layout"
+],
+"name": "Bridal table \u2013 back deck \u00b7 Round tables \u00b7 Max 50 + bridal"
+},
+{
+"id": "L59",
+"page": 59,
+"section": "Custom dining experience",
+"style": "Long tables",
+"maxGuests": 33,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 173.6,
+"y": 263.8,
+"w": 441.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 8,
+"bottom": 9
+},
+"seats": 17,
+"id": "t0"
+},
+{
+"x": 173.6,
+"y": 154.4,
+"w": 441.5,
+"h": 51.9,
+"type": "long",
+"sides": {
+"top": 8,
+"bottom": 8
+},
+"seats": 16,
+"id": "t1"
+}
+],
+"notes": [],
+"name": "Custom dining experience \u00b7 Long tables \u00b7 Max 33"
+},
+{
+"id": "L60",
+"page": 60,
+"section": "Custom dining experience",
+"style": "Long tables",
+"maxGuests": 30,
+"plusBridal": false,
+"bridalSeats": 0,
+"tables": [
+{
+"x": 142.1,
+"y": 182.9,
+"w": 504.5,
+"h": 118.2,
+"type": "long",
+"sides": {
+"top": 15,
+"bottom": 15
+},
+"seats": 30,
+"id": "t0"
+}
+],
+"notes": [],
+"name": "Custom dining experience \u00b7 Long tables \u00b7 Max 30"
+}
+]
