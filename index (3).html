@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiffany's Maleny seating planner</title>
+<meta name="claude:search" content="A wedding seating chart planner for a reception venue. Venue staff set up each couple with one of the venue's fixed floor plans; couples sign in, upload their guest list from Excel and drag guests onto seats around round, long and bridal tables. Seats show names, dietary needs, age group, highchairs, wheelchairs and family roles, with a table list and print view. Black and white styling, similar to a WeddingWire-style seating chart tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--muted:#666;--line:#e3e1dd;--soft:#f6f5f2;--gold:#a8884f;--green:#2f6f4e;--red:#a33;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:3px;font-weight:500;letter-spacing:.01em}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#cfccc6}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.small{min-height:32px;padding:0 10px;font-size:13px}
+.btn.danger{background:#fff;color:var(--red);border-color:#e3c2c2}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=email],input[type=date],input[type=number],input[type=search],select,textarea{width:100%;min-height:42px;padding:8px 10px;border:1px solid #cfccc6;border-radius:3px;background:#fff;font-size:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:20px;padding:10px 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.top img{height:44px;display:block}
+.top .ev{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.top .ev b{font-family:var(--serif);font-size:22px;font-weight:600}
+.top .ev span{font-size:13px;color:var(--muted)}
+.top .right{display:flex;gap:10px;align-items:center;font-size:13px}
+.save{color:var(--muted);font-size:12px}
+@media(max-width:700px){.top{padding:8px 12px;gap:10px}.top img{height:32px}.top .ev b{font-size:18px}.top .who{display:none}}
+</style>
+<header class="top">
+  <img src="logo.png" alt="Tiffany's Maleny – More than the view">
+  <div class="ev" id="topEv"><b>Seating planner</b><span>Plan who sits where at your reception</span></div>
+  <div class="right"><span class="save" id="saveState"></span><span class="who muted" id="who"></span><button class="btn ghost small hidden" id="signOut">Sign out</button></div>
+</header>
+
+<style>
+/* login */
+.login{min-height:calc(100vh - 66px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.login .art{background:#111;color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.login .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.login .art::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.15) 55%,rgba(0,0,0,0))}
+.login .art h1,.login .art p{z-index:1}
+.login .art h1{font-size:48px;position:relative;font-style:italic;font-weight:500}
+.login .art p{position:relative;max-width:440px;color:#d8d6d2}
+.login form{padding:56px;max-width:480px;align-self:center;width:100%}
+.login h2{font-size:34px;margin-bottom:6px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:24px 0}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.field{margin-bottom:14px}
+.demo{margin-top:18px;padding:12px 14px;background:var(--soft);font-size:13px;border-left:3px solid var(--gold)}
+@media(max-width:800px){.login{grid-template-columns:1fr}.login .art{min-height:220px;padding:28px}.login .art h1{font-size:34px}.login form{padding:28px 20px}}
+</style>
+
+<style>
+/* staff dashboard */
+.dash{max-width:1240px;margin:0 auto;padding:28px 24px 60px}
+.dash .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.dash h1{font-size:40px}
+.couples{border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:minmax(0,1.3fr) 110px minmax(0,1.6fr) 120px auto;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.crow b{font-family:var(--serif);font-size:20px;font-weight:600}
+.crow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ink)}
+@media(max-width:860px){.crow{grid-template-columns:1fr 1fr}.crow .acts{grid-column:1/-1;justify-content:start}}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.lay{border:1px solid var(--line);background:#fff;text-align:left;padding:0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.lay img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.lay div{padding:10px 12px;font-size:13px}
+.lay b{display:block;font-size:15px}
+.nothumb{aspect-ratio:4/3;display:grid;place-items:center;padding:12px;text-align:center;font-size:12px;color:var(--red);background:var(--soft);border-bottom:1px solid var(--line)}
+.lay.on{outline:3px solid var(--ink);outline-offset:-1px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}}
+.panel{border:1px solid var(--line);padding:22px;margin:0 0 28px;background:#fff}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* planner */
+.planner{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100vh - 66px)}
+.side{border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.side section{padding:14px 16px;border-bottom:1px solid var(--line)}
+.side h3{font-size:22px;margin-bottom:8px}
+.addt{display:flex;flex-wrap:wrap;gap:8px}
+.addt button{border:1px solid #cfccc6;background:#fff;border-radius:3px;padding:6px 8px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px}
+.addt button:hover{border-color:var(--ink)}
+.addt svg{width:40px;height:26px}
+.gh{display:flex;justify-content:space-between;align-items:baseline}
+.gh .seg button{border:0;background:none;padding:2px 4px;color:var(--muted);font-size:13px}
+.gh .seg button.on{color:var(--ink);font-weight:600}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.gbtns .btn{min-height:36px;font-size:13px;padding:0 8px}
+.gbtns .wide{grid-column:1/-1;min-height:42px;font-size:15px}
+.glist{flex:1;overflow:auto;padding:4px 0}
+.guest{display:flex;gap:10px;align-items:center;padding:7px 16px;border-bottom:1px solid #f0eeea;cursor:grab;touch-action:pan-y;user-select:none}
+.guest:hover{background:var(--soft)}
+.guest.sel{background:#111;color:#fff}.guest.sel .muted{color:#ccc}
+.guest .av{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.guest .av.r{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold)}
+.guest .av.empty{background:#fff;color:var(--ink);border:1px dashed #999}
+.guest .nm{flex:1;font-size:14px;line-height:1.25}
+.guest .nm small{display:block;font-size:12px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.tag{font-size:10.5px;padding:0 5px;border-radius:2px;background:#eee;color:#333;line-height:16px}
+.tag.d{background:#e3efe8;color:var(--green)}.tag.r{background:#f3ecdf;color:#7a5f2c}.tag.a{background:#e8e8f3;color:#3b3b7a}.tag.h{background:#fde9d9;color:#8a4a1a}
+.guest.sel .tag{background:#333;color:#fff}
+.empty-note{padding:30px 16px;color:var(--muted);text-align:center}
+.main{display:flex;flex-direction:column;overflow:hidden;background:var(--soft)}
+.tool{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line)}
+.seg2{display:inline-flex;border:1px solid #cfccc6;border-radius:3px;overflow:hidden}
+.seg2 button{border:0;background:#fff;padding:0 14px;min-height:36px;color:var(--muted)}
+.seg2 button.on{color:var(--ink);font-weight:600;background:var(--soft)}
+.stats{display:flex;gap:16px;font-size:13px;margin-left:auto;flex-wrap:wrap}
+.stats b{font-size:16px}
+.warn{color:var(--red)}
+.canvas{flex:1;overflow:auto;position:relative}
+.canvas svg{display:block;margin:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.notes{padding:8px 16px;font-size:13px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}
+.tapbar{position:sticky;top:0;left:0;background:#111;color:#fff;padding:8px 14px;font-size:14px;display:flex;justify-content:space-between;z-index:3}
+.tapbar button{background:none;border:1px solid #666;color:#fff;border-radius:3px;padding:2px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);padding:8px 16px;background:#fff;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:860px){.planner{grid-template-columns:1fr;height:auto}.side{border-right:0;max-height:none}.glist{max-height:340px}.main{min-height:80vh}}
+/* svg */
+.tb{cursor:pointer}
+.tb .shape{fill:#fff;stroke:#111;stroke-width:1.1}
+.tb.bridal .shape{fill:#faf7f1;stroke:var(--gold);stroke-width:1.4}
+.tb.added .shape{stroke-dasharray:3 2}
+.tb.added{cursor:move}
+.tb:hover .shape{stroke-width:1.8}
+.seat{cursor:pointer;touch-action:none}.tb.added{touch-action:none}
+.seat .c{fill:#fff;stroke:#8a8a8a;stroke-width:.7}
+.seat.f .c{fill:#111;stroke:#111}
+.seat.hot .c{fill:var(--gold);stroke:var(--gold)}
+.seat.f.hot .c{fill:var(--gold)}
+.lbl{font-family:var(--sans);fill:#111}
+/* list */
+.listv{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-content:start}
+.card{background:#fff;border:1px solid var(--line)}
+.card h4{margin:0;padding:10px 14px;font-family:var(--serif);font-size:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.card h4 span{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400}
+.card table{width:100%;border-collapse:collapse;font-size:13px}
+.card td{padding:6px 14px;border-bottom:1px solid #f0eeea;vertical-align:top}
+.card td:first-child{width:28px;color:var(--muted)}
+.summary{grid-column:1/-1;background:#111;color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;gap:28px}
+.summary div b{display:block;font-family:var(--serif);font-size:30px;line-height:1}
+.summary div span{font-size:12px;color:#ccc}
+</style>
+
+<main id="view"><p style="padding:40px">Loading the seating planner…</p></main>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
+#modal .box{background:#fff;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px;border-radius:4px}
+#modal h2{font-size:28px;margin-bottom:12px}
+#modal .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);margin:6px 0}
+.chk input{width:20px;height:20px}
+#pop{position:fixed;z-index:40;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18);border-radius:4px;padding:14px;width:270px;font-size:14px}
+#pop h4{margin:0 0 4px;font-family:var(--serif);font-size:20px}
+#pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#ghost{position:fixed;pointer-events:none;z-index:60;background:#111;color:#fff;padding:5px 10px;border-radius:14px;font-size:13px;transform:translate(-50%,-140%)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:3px;z-index:70;font-size:14px;max-width:90vw}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{font-size:11px}
+  .top .right,.side,.tool,.tapbar,.legend.noprint,#pop,#toast{display:none!important}
+  .top{position:static;border:0;padding:0 0 6px}
+  .planner{display:block;height:auto}
+  .main{overflow:visible;background:#fff}
+  .canvas{overflow:visible}
+  .canvas{break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always;height:auto!important}
+  .canvas svg{margin:0 auto;box-shadow:none;width:auto!important;height:166mm!important;max-width:100%;display:block}
+  .top img{height:30px}.top .ev b{font-size:16px}
+  .listv{display:block;padding:0;columns:2;column-gap:8mm}
+  .listv .card{break-inside:avoid;margin-bottom:8px}
+  .summary{background:#fff!important;color:#000!important;border:1px solid #000}
+  .summary div span{color:#333}
+  .printboth .listv.hidden,.printboth .canvas.hidden{display:block!important}
+}
+</style>
+<div id="modal" class="hidden"></div>
+<div id="pop" class="hidden"></div>
+<div id="ghost" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
