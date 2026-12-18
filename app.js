@@ -5,6 +5,7 @@
 */
 {
 const CFG = window.TM_CONFIG || {};
+const APP_VERSION = '1.4 (18 Dec 2026)';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -382,7 +383,7 @@ async function openPlanner(id) {
         <span><i style="background:#111"></i>Seated guest</span><span><i style="border:1px solid #999"></i>Empty seat</span>
         <span><i style="background:#fff;box-shadow:0 0 0 2px var(--gold)"></i>Family role / VIP</span><span><i style="background:var(--green)"></i>Dietary</span>
         <span><b style="color:#8a4a1a">HC</b> Highchair</span><span><b style="color:#8a4a1a">\u267F</b> Wheelchair (no chair)</span>
-        <span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table or an empty seat to change places, rename or remove the table</span></div>
+        <span>Version ${APP_VERSION}</span><span>Drag guests onto seats \u00b7 tap a guest, then a seat \u00b7 tap a table or an empty seat to change places, rename or remove the table</span></div>
       <div class="notes" id="lnotes">${L.notes.length ? '<b>Floor plan notes:</b> ' + L.notes.map(esc).join(' \u00b7 ') : ''}</div>
     </div></div>`;
   bindPlanner();

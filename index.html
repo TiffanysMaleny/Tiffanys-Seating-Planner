@@ -186,8 +186,11 @@ label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
   .planner{display:block;height:auto}
   .main{overflow:visible;background:#fff}
   .canvas{overflow:visible}
-  .canvas svg{margin:0;box-shadow:none;width:100%!important;height:auto!important}
-  .listv{display:block;padding:0;break-before:page;columns:2;column-gap:8mm}
+  .main,.planner{display:block!important;height:auto!important;overflow:visible!important}
+  .canvas{display:block;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always;height:auto!important;overflow:hidden!important;max-height:182mm}
+  .canvas svg{margin:0!important;box-shadow:none;width:100%!important;height:160mm!important;max-height:160mm!important;display:block}
+  .top img{height:30px}.top .ev b{font-size:16px}
+  .listv{display:block;padding:0;columns:2;column-gap:8mm}
   .listv .card{break-inside:avoid;margin-bottom:8px}
   .summary{background:#fff!important;color:#000!important;border:1px solid #000}
   .summary div span{color:#333}
