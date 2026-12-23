@@ -5,7 +5,7 @@
 */
 {
 const CFG = window.TM_CONFIG || {};
-const APP_VERSION = '1.6 (23 Dec 2026)';
+const APP_VERSION = '1.7 (23 Dec 2026)';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
