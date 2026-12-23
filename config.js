@@ -8,3 +8,5 @@ window.TM_CONFIG = {
   venueName: "Tiffany's Maleny",
   venueEmail: '' // optional: your events email, shown to couples who want to change layout
 };
+  supabaseUrl: 'https://plyijtcwmxdufbjauxrb.supabase.co',
+  supabaseAnonKey: 'sb_publishable_...the whole key...',
