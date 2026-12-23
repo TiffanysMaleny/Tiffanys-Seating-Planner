@@ -5,7 +5,7 @@
 */
 {
 const CFG = window.TM_CONFIG || {};
-const APP_VERSION = '1.7 (23 Dec 2026)';
+const APP_VERSION = '1.8 (23 Dec 2026)';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -787,7 +787,7 @@ function bindPlanner() {
     else if (seat) D = { kind: 'seat', key: seat.dataset.seat, x: e.clientX, y: e.clientY, moved: false };
     else if (tb) { const t = tablesOf(S.ev).find(t => t.id === tb.dataset.t); D = { kind: 'table', tid: t.id, added: t.added, x: e.clientX, y: e.clientY, moved: false, p0: svgPt(e), ox: t.x, oy: t.y, el: tb }; }
     else return;
-    if (D.kind !== 'guest' || !D.row) e.preventDefault();
+    e.preventDefault(); // stops the browser selecting text while dragging
   });
   window.onpointermove = e => {
     if (!D) return;
