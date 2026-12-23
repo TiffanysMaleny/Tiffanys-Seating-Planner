@@ -5,7 +5,7 @@
 */
 {
 const CFG = window.TM_CONFIG || {};
-const APP_VERSION = '1.5 (19 Dec 2026)';
+const APP_VERSION = '1.6 (23 Dec 2026)';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -81,7 +81,7 @@ const DemoStore = {
 
 const SupaStore = {
   mode: 'live', sb: null,
-  init() { this.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); this.sb.auth.onAuthStateChange(() => route()); },
+  init() { this.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: true } }); this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') { if (/access_token|error_description/.test(location.hash)) history.replaceState(null, '', location.pathname); route(); } }); },
   row2ev: r => ({ id: r.id, coupleNames: r.couple_names, email: r.couple_email, date: r.wedding_date, layoutId: r.layout_id, data: r.data || {}, updatedAt: r.updated_at }),
   async session() {
     const { data: { session } } = await this.sb.auth.getSession();
